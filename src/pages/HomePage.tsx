@@ -1,21 +1,32 @@
 import { HomeHero } from '../components/HomeHero';
-import { FinanceIllustration } from '../components/FinanceIllustration';
+import { ProductsOverview, Questions } from '../components/HomeSections';
+import { KaeluneIntro } from '../components/KaeluneIntro';
+import { Maze } from '../components/Maze';
+import { Roadmap } from '../components/Roadmap';
+import { SakhiExpand } from '../components/SakhiExpand';
+import { SakhiWorkflow } from '../components/SakhiWorkflow';
 import { Team } from '../components/Team';
-import { Features } from '../components/Features';
-import { PracticePreview, Questions, SakhiLaunch } from '../components/HomeSections';
+import { WhyExistsGrid } from '../components/WhyExistsGrid';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function HomePage() {
-  useDocumentMeta('KAELUNE — AI for real-world problems', 'KAELUNE is an AI company based in India. Explore CA CRM for chartered accountants and Sakhi, a desktop assistant for everyday tasks.');
+  useDocumentMeta(
+    'KAELUNE — We build AI for real-world problems',
+    'KAELUNE is an AI company based in India. AI should feel simple. Explore Sakhi and upcoming CA CRM.'
+  );
+
   return (
     <div className="home">
-      <HomeHero/>
-      <FinanceIllustration/>
-      <PracticePreview/>
-      <Features/>
-      <SakhiLaunch/>
-      <Team/>
-      <Questions/>
+      <HomeHero />
+      <KaeluneIntro />
+      <Maze />
+      <SakhiExpand />
+      <ProductsOverview />
+      <SakhiWorkflow />
+      <Roadmap />
+      <Team />
+      <Questions />
+      <WhyExistsGrid />
     </div>
   );
 }

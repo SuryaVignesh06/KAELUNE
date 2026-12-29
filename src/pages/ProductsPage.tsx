@@ -1,26 +1,17 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
-import { PRODUCTS } from '../data/company';
-import { SakhiCard } from '../components/DesktopWidget';
-import { PracticeWindow } from '../components/PracticeWindow';
+import { ProductCards } from '../components/ProductCards';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function ProductsPage() {
-  useDocumentMeta('Products — KAELUNE', 'Explore CA CRM for chartered accountants and the Sakhi desktop widget.');
+  useDocumentMeta(
+    'Products — KAELUNE',
+    'Explore Sakhi, expected by the end of January 2027, and CA CRM, launching by the end of February 2027.'
+  );
+
   return (
     <section className="product-library">
       <h1>Our products</h1>
-      <p>CA CRM and Sakhi are launching soon. Explore both with sample data.</p>
-      <div className="product-pair">
-        {PRODUCTS.map(product => (
-          <Link key={product.slug} to={product.href}>
-            <div className="product-art">{product.slug === 'sakhi' ? <SakhiCard/> : <PracticeWindow/>}</div>
-            <h2>{product.name} <ArrowUpRight/></h2>
-            <p>{product.description}</p>
-            <small>{product.availability}</small>
-          </Link>
-        ))}
-      </div>
+      <p>Try the Sakhi preview and follow our plans for CA CRM.</p>
+      <ProductCards/>
     </section>
   );
 }

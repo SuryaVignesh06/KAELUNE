@@ -19,8 +19,10 @@ import './styles/practice.css';
 import './styles/workforce.css';
 import './styles/studio.css';
 import './styles/site.css';
-import './styles/sakhi-launch.css';
-import './styles/footer.css';
+import './styles/loopsii.css';
+import './styles/chapters.css';
+import './styles/products.css';
+import './styles/train.css';
 
 document.documentElement.style.setProperty(
   '--logo-url',

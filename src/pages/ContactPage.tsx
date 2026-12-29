@@ -76,7 +76,7 @@ export function ContactPage() {
       <Section surface="light" padding="default">
         {!SITE_CONFIG.formEndpoint ? (
           <p className="t-lead">
-            Tell us how your team manages client requests, reviews or billing.
+            Tell us what would make your everyday work calmer or ask to be notified when Sakhi or CA CRM launch.
             {SITE_CONFIG.contactEmail && <a className="text-link" href={`mailto:${SITE_CONFIG.contactEmail}`}> Email {SITE_CONFIG.contactEmail}</a>}
           </p>
         ) : (

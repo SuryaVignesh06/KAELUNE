@@ -16,17 +16,18 @@ export interface NavItem {
 
 export function getPrimaryNav(): NavItem[] {
   const productItems: NavDropdownItem[] = [
-    {
-      label: 'All Products',
-      description: 'See what we’re developing.',
-      to: '/products',
-    },
     ...PRODUCTS.map((p) => ({
       label: p.name,
       description: p.tagline,
       to: p.href,
-      badge: p.featured ? 'Flagship' : undefined,
+      badge: p.slug === 'sakhi' ? 'Jan 2027' : 'Feb 2027',
     })),
+    {
+      label: 'All Products',
+      description: 'Compare Sakhi and upcoming releases.',
+      to: '/products',
+    },
+    { label: 'Roadmap', description: 'See our planned releases.', to: '/#roadmap' },
   ];
 
   const innovationItems: NavDropdownItem[] = [
@@ -63,13 +64,14 @@ export function getPrimaryNav(): NavItem[] {
       to: '/about#mission',
     },
     { label: 'Our team', description: 'The people behind the products.', to: '/about#team' },
+    { label: 'Careers', description: 'Our work and current openings.', to: '/careers' },
   ];
 
   return [
     { label: 'Products', to: '/products', items: productItems },
-    { label: 'Innovation', to: '/innovation/technology', items: innovationItems },
     { label: 'About', to: '/about', items: aboutItems },
-    { label: 'Insights', to: '/insights' },
+    { label: 'Innovation', to: '/innovation/technology', items: innovationItems },
+    { label: 'FAQ', to: '/#faq' },
     { label: 'Contact', to: '/contact' },
   ];
 }
@@ -91,8 +93,9 @@ export function getFooterColumns(): FooterColumn[] {
     {
       title: 'Products',
       links: [
-        ...PRODUCTS.map(product => ({label: product.name, to: product.href})),
+        ...PRODUCTS.map((product) => ({ label: product.name, to: product.href })),
         { label: 'All products', to: '/products' },
+        { label: 'Roadmap', to: '/#roadmap' },
         { label: 'Help & support', to: '/support' },
         ...(SITE_CONFIG.formEndpoint ? [{ label: 'Early Access', to: '/contact/access' }] : []),
       ],
@@ -102,6 +105,7 @@ export function getFooterColumns(): FooterColumn[] {
       links: [
         { label: 'About KAELUNE', to: '/about' },
         { label: 'Our team', to: '/#team' },
+        { label: 'Careers', to: '/careers' },
         { label: 'Collaboration', to: '/about#collaboration' },
         { label: 'Contact', to: '/contact' },
         ...connectLinks,

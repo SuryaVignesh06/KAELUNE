@@ -134,63 +134,23 @@ export const SAKHI_SCENARIOS: SakhiScenario[] = [
 ];
 
 export const WHAT_IT_HELPS_WITH = [
-  {
-    title: 'Mornings',
-    text: 'Sort what needs a reply now from what can wait.',
-  },
-  {
-    title: 'Meeting notes',
-    text: 'Separate what was decided from what is still open.',
-  },
-  {
-    title: 'Learning',
-    text: 'Fit a new subject into the minutes you actually have.',
-  },
-  {
-    title: 'Writing',
-    text: 'Get a clear first draft of the message you keep putting off.',
-  },
+  { title: 'Mornings', text: 'Sort what needs a reply now from what can wait.' },
+  { title: 'Meeting notes', text: 'Separate what was decided from what is still open.' },
+  { title: 'Learning', text: 'Fit a new subject into the minutes you actually have.' },
+  { title: 'Writing', text: 'Get a clear first draft of the message you keep putting off.' },
 ];
 
 export const HOW_IT_WORKS_SEQUENCE = [
-  {
-    step: 1,
-    title: 'Say it plainly.',
-    text: 'Share notes, limits and half-formed thoughts.',
-  },
-  {
-    step: 2,
-    title: 'Check what it understood.',
-    text: 'See priorities and assumptions before work starts.',
-  },
-  {
-    step: 3,
-    title: 'Follow the steps.',
-    text: 'Edit or stop any step.',
-  },
-  {
-    step: 4,
-    title: 'Approve the result.',
-    text: 'You decide what leaves your desk.',
-  },
+  { step: 1, title: 'Say it plainly.', text: 'Share notes, limits and half-formed thoughts.' },
+  { step: 2, title: 'Check what it understood.', text: 'See priorities and assumptions before work starts.' },
+  { step: 3, title: 'Follow the steps.', text: 'Edit or stop any step.' },
+  { step: 4, title: 'Approve the result.', text: 'You decide what leaves your desk.' },
 ];
 
 export const CHAT_VS_SAKHI = [
-  {
-    dimension: 'What you get',
-    chat: 'A reply to read through',
-    sakhi: 'A plan, brief or draft to check',
-  },
-  {
-    dimension: 'Open questions',
-    chat: 'Can be easy to miss',
-    sakhi: 'Mark them clearly',
-  },
-  {
-    dimension: 'Your next move',
-    chat: 'Copy, sort and reformat',
-    sakhi: 'Review, edit, approve',
-  },
+  { dimension: 'What you get', chat: 'A reply to read through', sakhi: 'A plan, brief or draft to check' },
+  { dimension: 'Open questions', chat: 'Can be easy to miss', sakhi: 'Mark them clearly' },
+  { dimension: 'Your next move', chat: 'Copy, sort and reformat', sakhi: 'Review, edit, approve' },
 ];
 
 export const RESPONSIBLE_AI_COMMITMENTS = [
@@ -230,13 +190,13 @@ export const RESPONSIBLE_AI_COMMITMENTS = [
 
 export function getSakhiFaqs() {
   const platformAnswer = SITE_CONFIG.platform
-    ? `We haven't announced pricing yet. Sakhi is coming to ${SITE_CONFIG.platform} first. Early access members will hear from us first.`
-    : "Sakhi is designed for the desktop. Supported operating systems and pricing will be announced closer to launch.";
+    ? `Sakhi is expected to be ready by the end of January 2027, starting on ${SITE_CONFIG.platform}. Pricing will be announced closer to release.`
+    : 'Sakhi is designed for the desktop and is expected to be ready by the end of January 2027. Supported operating systems and pricing will be announced closer to release.';
 
   return [
     {
-      q: 'Can I use Sakhi today?',
-      a: 'The desktop widget is launching soon. You can explore the browser preview here without creating an account.',
+      q: 'When can I use Sakhi?',
+      a: 'Sakhi is expected to be ready for use by the end of January 2027. You can explore the interactive browser preview here without creating an account.',
     },
     {
       q: 'Do I need to learn prompts?',

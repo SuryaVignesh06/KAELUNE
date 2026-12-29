@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 export function TechnologyPage() {
   useDocumentMeta(
     'Our Technology — KAELUNE',
-    'What we are exploring in AI and what you can try in our browser previews.'
+    'What we are exploring in AI and what you can try in the Sakhi browser preview.'
   );
 
   return (
@@ -14,9 +14,10 @@ export function TechnologyPage() {
       <Section surface="dark" padding="none" className="hero-band">
         <HeroGrid offset={34} />
         <div className="hero-content">
-          <h1 className="t-h1-page">How the previews work.</h1>
+          <h1 className="t-h1-page">How the preview works.</h1>
           <p className="t-lead hero-sub">
-            CA CRM uses rules to update tasks and calculate balances. Sakhi shows prepared examples. Neither preview sends your work to a live AI model.
+            The Sakhi browser preview uses prepared examples so you can explore the intended flow.
+            It does not send your text to a live AI model.
           </p>
         </div>
       </Section>

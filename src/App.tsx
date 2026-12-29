@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
-import { PracticeProvider } from './components/PracticeDesk';
-import { PracticePage } from './pages/PracticePage';
 import { Navbar } from './components/Navbar';
 import { AboutPage } from './pages/AboutPage';
 import { AccessPage } from './pages/AccessPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { CareersPage } from './pages/CareersPage';
 import { ContactPage } from './pages/ContactPage';
+import { CrmPage } from './pages/CrmPage';
 import { HomePage } from './pages/HomePage';
 import { InsightsPage } from './pages/InsightsPage';
 import { LegalPage } from './pages/LegalPage';
@@ -39,7 +39,7 @@ function ScrollToTop() {
 
 export function App() {
   return (
-    <PracticeProvider>
+    <>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -50,8 +50,8 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
-          <Route path="/products/ca-crm" element={<PracticePage />} />
           <Route path="/products/sakhi" element={<SakhiPage />} />
+          <Route path="/products/ca-crm" element={<CrmPage />} />
           <Route path="/innovation" element={<Navigate to="/innovation/technology" replace />} />
           <Route path="/innovation/technology" element={<TechnologyPage />} />
           <Route path="/innovation/labs" element={<Navigate to="/innovation/technology" replace />} />
@@ -60,7 +60,8 @@ export function App() {
           <Route path="/about/story" element={<Navigate to="/about#story" replace />} />
           <Route path="/about/mission" element={<Navigate to="/about#mission" replace />} />
           <Route path="/about/people" element={<Navigate to="/about#team" replace />} />
-          <Route path="/about/careers" element={<Navigate to="/about#collaboration" replace />} />
+          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/about/careers" element={<Navigate to="/careers" replace />} />
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/insights/:slug" element={<ArticleDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -74,6 +75,6 @@ export function App() {
       </main>
 
       <Footer />
-    </PracticeProvider>
+    </>
   );
 }
