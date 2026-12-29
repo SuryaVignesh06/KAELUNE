@@ -55,7 +55,7 @@ export function SakhiStory({standalone=false}:{standalone?:boolean}) {
     <section id="meeting-story" data-surface="dark" className="band story">
       <div className="story-layout" id="experience">
         <div className="story-intro">
-          <p className="chapter">Sakhi in action</p>
+          <p className="chapter">Sakhi Beta in action</p>
           <h2>From notes to a draft.</h2>
           <p>See how a few meeting notes become a message your team can use.</p>
         </div>
@@ -68,7 +68,7 @@ export function SakhiStory({standalone=false}:{standalone?:boolean}) {
               <span className="step-caption" aria-hidden={scene !== i}><span>{item.body}</span></span>
             </button>
           ))}
-          <Link to="/products/sakhi#demo" className="text-link">{standalone ? 'Try more tasks' : 'Open the Sakhi preview'} <ArrowUpRight size={17} /></Link>
+          <Link to="/products/sakhi#demo" className="text-link">{standalone ? 'Try more tasks' : 'Open Sakhi Beta'} <ArrowUpRight size={17} /></Link>
         </div>
         <div className="story-stage" data-running={running || last} ref={stage} data-scene={scene}>
           <div className="story-frame" data-visible={visible} id="example-scene" aria-live={playing ? 'off' : 'polite'}>

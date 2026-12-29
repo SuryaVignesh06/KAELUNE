@@ -293,6 +293,24 @@ body, main {color:var(--ink);background:var(--paper)}
   z-index: 120;
 }
 
+@media (min-width:741px){
+  .nav-dropdown-panel {max-height:calc(100dvh - 100px);overflow-y:auto}
+}
+.beta-badge {
+  display:inline-block;
+  font:600 12px/1.25 var(--font-sans);
+  color:#114639;
+  background:#c6f2cd;
+  padding:4px 9px;
+  border-radius:20px;
+  letter-spacing:0;
+  vertical-align:middle;
+  margin-left:6px;
+}
+.beta-draft {width:100%;min-height:8em;margin:8px 0 0;resize:vertical;border:1px solid #1b363132;padding:10px;border-radius:10px;background:#fff9;color:inherit;font:inherit;line-height:1.38}
+.widget-next:disabled {opacity:.55}
+.site-bar nav .nav-dropdown-title small {white-space:nowrap}
+
 /* Hover bridge eliminates dead gap between trigger and dropdown panel */
 .nav-dropdown-panel::before {
   content: '';
@@ -400,7 +418,25 @@ body, main {color:var(--ink);background:var(--paper)}
     display: none;
   }
 
+  .section-toggle[aria-expanded=true] + nav {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding-inline: clamp(12px, 5vw, 24px);
+  }
+
+  .nav-dropdown-wrap, .nav-dropdown-title, .nav-dropdown-panel, .nav-dropdown-link {
+    min-width: 0;
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .nav-dropdown-title { flex-wrap: wrap; }
+  .nav-caret-btn { flex-shrink: 0; width: 44px; height: 44px; }
+  .nav-dropdown-panel { padding: 0 0 6px; transition: none; }
   .nav-dropdown-wrap[data-open="true"] .nav-dropdown-panel {
+    translate: none;
     display: block;
   }
 
@@ -410,7 +446,7 @@ body, main {color:var(--ink);background:var(--paper)}
 }
 
 /* ============================================================================
-   MINIMAL CA CRM TEASER CARD (ZERO INTERNAL DETAILS EXPOSED)
+   MINIMAL FinIntel TEASER CARD (ZERO INTERNAL DETAILS EXPOSED)
    ============================================================================ */
 .crm-teaser {
   container-type: inline-size;

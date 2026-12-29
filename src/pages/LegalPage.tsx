@@ -58,13 +58,14 @@ export function LegalPage({ mode }: LegalPageProps) {
             <h2>What we collect.</h2>
             <p>
               What you type into our forms: your email, and where you provide them, your name,
-              message and intended use. Our hosting and form providers may also process technical
+              message and intended use. For career enquiries, we receive the skills and résumé you choose to send. Our hosting and form providers may also process technical
               data such as IP address.
             </p>
 
             <h2>Why.</h2>
-            <p>To answer you and to send Sakhi early access updates you asked for.</p>
+            <p>We use these details to answer questions, review career enquiries and send the Sakhi updates you request.</p>
 
+            {import.meta.env.VITE_CAREERS_ENDPOINT && <p>Career submissions pass through Cloudflare Workers and Resend for email delivery to our team.</p>}
             {formProvider && (
               <>
                 <h2>Who handles it.</h2>

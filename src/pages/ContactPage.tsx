@@ -65,7 +65,7 @@ export function ContactPage() {
         <div className="hero-content">
           <h1 className="t-h1-page">Talk to us</h1>
           <p className="t-lead hero-sub">
-            For questions about Sakhi or CA CRM, start with our{' '}
+            For questions about Sakhi Beta or FinIntel, start with our{' '}
             <Link to="/support" style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               help page
             </Link>.
@@ -76,7 +76,7 @@ export function ContactPage() {
       <Section surface="light" padding="default">
         {!SITE_CONFIG.formEndpoint ? (
           <p className="t-lead">
-            Tell us what would make your everyday work calmer or ask to be notified when Sakhi or CA CRM launch.
+            Tell us what would make your everyday work calmer or ask to be notified about the Sakhi desktop release or FinIntel launch.
             {SITE_CONFIG.contactEmail && <a className="text-link" href={`mailto:${SITE_CONFIG.contactEmail}`}> Email {SITE_CONFIG.contactEmail}</a>}
           </p>
         ) : (

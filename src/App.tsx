@@ -51,7 +51,8 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/sakhi" element={<SakhiPage />} />
-          <Route path="/products/ca-crm" element={<CrmPage />} />
+          <Route path="/products/finintel" element={<CrmPage />} />
+          <Route path="/products/ca-crm" element={<Navigate replace to="/products/finintel" />} />
           <Route path="/innovation" element={<Navigate to="/innovation/technology" replace />} />
           <Route path="/innovation/technology" element={<TechnologyPage />} />
           <Route path="/innovation/labs" element={<Navigate to="/innovation/technology" replace />} />

@@ -34,7 +34,7 @@ const MOTTO_CARDS = [
   {
     color: '#f0ca91',
     title: 'Ship when it’s ready',
-    body: 'Sakhi opens by the end of Jan 2027. CA CRM launches by the end of Feb 2027.',
+    body: 'Sakhi is in beta testing. FinIntel is planned for February 2027.',
     motif: 'bars',
   },
 ];

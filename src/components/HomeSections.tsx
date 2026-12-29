@@ -1,18 +1,5 @@
 import { AccordionRow } from './AccordionRow';
-import { ProductCards } from './ProductCards';
 import { Reveal } from './Reveal';
-
-export function ProductsOverview() {
-  return (
-    <section className="home-products" id="products" aria-labelledby="home-products-title">
-      <div className="studio-heading">
-        <span>Our products</span>
-        <h2 id="home-products-title">What we’re building.</h2>
-      </div>
-      <ProductCards/>
-    </section>
-  );
-}
 
 const generalFaq = [
   {
@@ -20,11 +7,11 @@ const generalFaq = [
     a: 'We’re an AI company based in India. We build calm, practical software for everyday problems—starting with Sakhi, a desktop AI companion.',
   },
   {
-    q: 'When will Sakhi be ready to use?',
-    a: 'Sakhi is expected to be available by the end of January 2027. You can explore the interactive browser preview on the Sakhi page right now.',
+    q: 'Can I try Sakhi Beta?',
+    a: 'Yes. Open Sakhi Beta to try the task list, review sample meeting notes and edit a draft reply in your browser. No account is needed.',
   },
   {
-    q: 'When is CA CRM launching?',
+    q: 'When is FinIntel launching?',
     a: 'We’re aiming for the end of February 2027. We’ll share product details at launch.',
   },
   {

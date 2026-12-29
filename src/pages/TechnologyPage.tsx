@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 export function TechnologyPage() {
   useDocumentMeta(
     'Our Technology — KAELUNE',
-    'What we are exploring in AI and what you can try in the Sakhi browser preview.'
+    'What we are exploring in AI and what you can try in the Sakhi beta preview.'
   );
 
   return (
@@ -16,7 +16,7 @@ export function TechnologyPage() {
         <div className="hero-content">
           <h1 className="t-h1-page">How the preview works.</h1>
           <p className="t-lead hero-sub">
-            The Sakhi browser preview uses prepared examples so you can explore the intended flow.
+            The Sakhi beta preview uses prepared examples so you can explore the intended flow.
             It does not send your text to a live AI model.
           </p>
         </div>

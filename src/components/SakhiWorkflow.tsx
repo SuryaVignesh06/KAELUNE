@@ -40,7 +40,7 @@ function Sample({index}:{index:number}){
 export function SakhiWorkflow(){
   return <section id="workflow" className="workflow">
     <div className="studio-heading">
-      <span>Inside Sakhi</span><h2>From a task to a reply.</h2>
+      <span>Inside Sakhi Beta</span><h2>From a task to a reply.</h2>
       <p>Follow a sample call through three steps.</p>
     </div>
     <div className="story-stack">
@@ -51,7 +51,7 @@ export function SakhiWorkflow(){
           <p>{step.body}</p>
           <ul>{step.details.map(detail=><li key={detail}>{detail}</li>)}</ul>
           {i<2?<Link to={'#step-'+(i+1)} onClick={()=>document.getElementById('step-'+(i+1))?.focus({preventScroll:true})}>{steps[i+1].title}<ArrowDown size={16}/></Link>:
-          <Link to="/products/sakhi#widget-preview">Try the widget<ArrowUpRight size={16}/></Link>}
+          <Link to="/products/sakhi#widget-preview">Try Sakhi Beta<ArrowUpRight size={16}/></Link>}
         </div>
         <div className="story-visual"><Sample index={i}/></div>
       </article>)}

@@ -20,26 +20,26 @@ export const PRODUCTS: ProductEntry[] = [
   {
     slug: 'sakhi',
     name: 'Sakhi',
-    tagline: 'A dynamic desktop AI companion for everyday tasks.',
+    tagline: 'Try the desktop widget with sample tasks.',
     description:
       'Keep your tasks, meeting notes and draft replies in a compact desktop widget that tucks away while you work.',
     benefit: 'Try the browser preview with sample tasks. No account is required.',
-    availability: 'Target · End of Jan 2027',
+    availability: 'In beta testing',
     availabilityTone: 'preview',
     href: '/products/sakhi',
-    ctaLabel: 'Explore Sakhi',
+    ctaLabel: 'Explore Sakhi Beta',
     featured: true,
   },
   {
-    slug: 'ca-crm',
-    name: 'CA CRM',
-    tagline: 'Launching soon. Details shared at release.',
+    slug: 'finintel',
+    name: 'FinIntel',
+    tagline: 'A workspace for chartered accountants.',
     description:
       'A workspace for chartered accountants in India. We’ll share the full product at launch.',
-    benefit: 'Get in touch about CA CRM.',
+    benefit: 'Get in touch about FinIntel.',
     availability: 'Target · End of Feb 2027',
     availabilityTone: 'neutral',
-    href: '/products/ca-crm',
+    href: '/products/finintel',
     ctaLabel: 'View teaser page',
     isTeaser: true,
   },
@@ -85,13 +85,13 @@ export interface MilestoneEntry {
 export const COMPANY_MILESTONES: MilestoneEntry[] = [
   {
     phase: 'End of Jan 2027',
-    title: 'Sakhi opens for use',
-    detail: 'Our desktop AI companion is expected to be ready by the end of January 2027. A browser preview is open now.',
+    title: 'Sakhi desktop release target',
+    detail: 'Sakhi is in beta testing. Try the sample widget in your browser while we prepare the desktop release.',
   },
   {
     phase: 'End of Feb 2027',
-    title: 'CA CRM launches',
-    detail: 'We’re building CA CRM for chartered accountants and plan to share product details at launch.',
+    title: 'FinIntel release target',
+    detail: 'We’re building FinIntel for chartered accountants and plan to share product details at launch.',
   },
   {
     phase: 'Now',

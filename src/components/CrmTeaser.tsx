@@ -2,7 +2,7 @@ import { Lock } from 'lucide-react';
 import { Emblem } from './BrandMark';
 
 /**
- * Intentionally minimal teaser card for CA CRM.
+ * Intentionally minimal teaser card for FinIntel.
  * Reveals no internal features, screens, checklists, or workflows prior to launch.
  */
 export function CrmTeaser({ compact = false }: { compact?: boolean }) {
@@ -19,7 +19,7 @@ export function CrmTeaser({ compact = false }: { compact?: boolean }) {
         <div className="crm-teaser-emblem">
           <Emblem />
         </div>
-        <strong>CA CRM</strong>
+        <strong>FinIntel</strong>
         <span>Details revealed at launch.</span>
       </div>
     </div>

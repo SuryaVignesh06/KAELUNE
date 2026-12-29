@@ -16,7 +16,7 @@ export function TourFrame({ children, id }: { children: ReactNode; id?: string }
 const sakhiSteps = [
   ['Today’s list', 'Desktop widget', 'Start with one task', 'Tick a task, then hide and reopen Sakhi. Your progress stays here.'],
   ['Team check-in', 'Sample notes', 'See who agreed to what', 'Dev will share the prototype link. Mira will follow up with Rohan about Thursday’s review.'],
-  ['Message for Rohan', 'Draft only', 'Read it before sharing', 'Check the wording and copy the draft if it looks right. Nothing is sent.'],
+  ['Message for Rohan', 'Draft only', 'Read it before sharing', 'Edit the wording and copy your draft. Nothing is sent.'],
 ];
 
 export function TourTip({ step, onStep }: { step: number; onStep: (next: number) => void }) {
@@ -24,7 +24,7 @@ export function TourTip({ step, onStep }: { step: number; onStep: (next: number)
   if (!open || !sakhiSteps[step]) {
     return (
       <div className="tour-rail collapsed">
-        <button onClick={() => { onStep(0); setOpen(true); }}><Compass size={17} /> Start Sakhi tour</button>
+        <button onClick={() => { onStep(0); setOpen(true); }}><Compass size={17} /> Start beta tour</button>
       </div>
     );
   }
@@ -34,7 +34,7 @@ export function TourTip({ step, onStep }: { step: number; onStep: (next: number)
       <div className="tour-alert" key={name}><Emblem /><div>{name}<small>{detail}</small></div></div>
       <div className="tour-tip">
         <div className="tip-top">
-          <span>Sakhi · {step + 1} of {sakhiSteps.length}</span>
+          <span>Sakhi Beta · {step + 1} of {sakhiSteps.length}</span>
           <button aria-label="Close Sakhi tour" onClick={() => setOpen(false)}><X size={16} /></button>
         </div>
         <div aria-live="polite"><div key={step}><strong>{title}</strong><p>{text}</p></div></div>

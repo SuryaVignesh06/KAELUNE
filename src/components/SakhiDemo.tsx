@@ -172,7 +172,7 @@ export function SakhiDemo() {
             Pick a scenario and follow it from your words to a result you can check.
           </p>
         </div>
-        <StatusBadge tone="preview" label="Example data · No live AI connection" />
+        <StatusBadge tone="preview" label="Beta · Sample data · No live AI connection" />
       </div>
 
       <div className="demo-tabs" role="tablist" aria-label="Task scenarios">

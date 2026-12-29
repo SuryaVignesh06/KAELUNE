@@ -1,5 +1,5 @@
 import { HomeHero } from '../components/HomeHero';
-import { ProductsOverview, Questions } from '../components/HomeSections';
+import { Questions } from '../components/HomeSections';
 import { KaeluneIntro } from '../components/KaeluneIntro';
 import { Maze } from '../components/Maze';
 import { Roadmap } from '../components/Roadmap';
@@ -12,7 +12,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 export function HomePage() {
   useDocumentMeta(
     'KAELUNE — We build AI for real-world problems',
-    'KAELUNE is an AI company based in India. AI should feel simple. Explore Sakhi and upcoming CA CRM.'
+    'KAELUNE is an AI company based in India. AI should feel simple. Explore Sakhi Beta and FinIntel.'
   );
 
   return (
@@ -21,9 +21,8 @@ export function HomePage() {
       <KaeluneIntro />
       <Maze />
       <SakhiExpand />
-      <ProductsOverview />
-      <SakhiWorkflow />
       <Roadmap />
+      <SakhiWorkflow />
       <Team />
       <Questions />
       <WhyExistsGrid />

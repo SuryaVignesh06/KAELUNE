@@ -40,7 +40,7 @@ export function HomeHero() {
         <div className="hero-actions">
           <Link className="glass-button primary-preview" to="/products/sakhi">
             <SakhiMascot color="#ffffff" size={18} animated={false} />
-            Explore Sakhi<ArrowUpRight />
+            Try Sakhi Beta<ArrowUpRight />
           </Link>
           <Link className="glass-button" to="/#what-is-kaelune">
             What is KAELUNE<ArrowDown />

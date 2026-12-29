@@ -4,13 +4,13 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 export function ProductsPage() {
   useDocumentMeta(
     'Products — KAELUNE',
-    'Explore Sakhi, expected by the end of January 2027, and CA CRM, launching by the end of February 2027.'
+    'Try the Sakhi beta preview and discover FinIntel for chartered accountants.'
   );
 
   return (
     <section className="product-library">
       <h1>Our products</h1>
-      <p>Try the Sakhi preview and follow our plans for CA CRM.</p>
+      <p>Try Sakhi Beta and follow our plans for FinIntel.</p>
       <ProductCards/>
     </section>
   );

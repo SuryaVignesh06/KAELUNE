@@ -35,8 +35,8 @@ export function SakhiExpand() {
           <p>Let Sakhi<br/>sort out<br/>what’s next.</p>
         </div>
         <div className="sakhi-status">
-          <span>Launching soon · January 2027 target</span>
-          <Link to="/products/sakhi">Explore Sakhi <ArrowUpRight size={17}/></Link>
+          <span>Sakhi · In beta testing</span>
+          <Link to="/products/sakhi">Try the beta <ArrowUpRight size={17}/></Link>
         </div>
       </div>
     </section>

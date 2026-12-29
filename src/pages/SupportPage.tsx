@@ -8,14 +8,14 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 export function SupportPage() {
   useDocumentMeta(
     'Help — KAELUNE',
-    'Answers to common questions about Sakhi, upcoming CA CRM release timing, and data handling.'
+    'Answers to common questions about Sakhi Beta, upcoming FinIntel release timing, and data handling.'
   );
 
   const faqs = [
     ...getSakhiFaqs(),
     {
-      q: 'When is CA CRM launching?',
-      a: 'CA CRM is scheduled to launch by the end of February 2027. Full product details will be shared at launch.',
+      q: 'When is FinIntel launching?',
+      a: 'FinIntel has a launch target of the end of February 2027. Full product details will be shared at launch.',
     },
   ];
 
@@ -26,7 +26,7 @@ export function SupportPage() {
         <div className="hero-content">
           <h1 className="t-h1-page">Help &amp; support</h1>
           <p className="t-lead hero-sub">
-            Answers about Sakhi’s browser preview, launch timing, and upcoming releases.
+            Answers about the Sakhi beta preview, launch timing, and upcoming releases.
           </p>
         </div>
       </Section>

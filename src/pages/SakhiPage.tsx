@@ -12,8 +12,8 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function SakhiPage() {
   useDocumentMeta(
-    'Sakhi desktop widget — Expected by end of Jan 2027 | KAELUNE',
-    'Try the dynamic Sakhi desktop widget preview and see how meeting notes become a draft you can review.'
+    'Sakhi Beta — Desktop AI companion | KAELUNE',
+    'Try the Sakhi Beta widget in your browser and see how meeting notes become a draft you can review.'
   );
 
   return (
@@ -26,7 +26,7 @@ export function SakhiPage() {
         <SakhiDemo />
       </Section>
       <section id="faq" className="garden-faq" data-surface="light">
-        <h2>About the preview.</h2>
+        <h2>About Sakhi Beta.</h2>
         <div className="hairline-list">
           {getSakhiFaqs().map((item, idx) => (
             <AccordionRow key={item.q} title={item.q} defaultOpen={idx === 0}>

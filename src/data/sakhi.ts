@@ -190,13 +190,13 @@ export const RESPONSIBLE_AI_COMMITMENTS = [
 
 export function getSakhiFaqs() {
   const platformAnswer = SITE_CONFIG.platform
-    ? `Sakhi is expected to be ready by the end of January 2027, starting on ${SITE_CONFIG.platform}. Pricing will be announced closer to release.`
-    : 'Sakhi is designed for the desktop and is expected to be ready by the end of January 2027. Supported operating systems and pricing will be announced closer to release.';
+    ? `Sakhi is in beta testing. We’re targeting the end of January 2027 for desktop release on ${SITE_CONFIG.platform}. Pricing will be announced closer to release.`
+    : 'Sakhi is in beta testing. We’re targeting the end of January 2027 for the desktop release. Supported operating systems and pricing will be announced closer to release.';
 
   return [
     {
-      q: 'When can I use Sakhi?',
-      a: 'Sakhi is expected to be ready for use by the end of January 2027. You can explore the interactive browser preview here without creating an account.',
+      q: 'Can I try Sakhi Beta today?',
+      a: 'Yes. Try the browser beta with sample tasks, notes and an editable reply. No account is required. The examples use prepared responses without a live AI connection.',
     },
     {
       q: 'Do I need to learn prompts?',

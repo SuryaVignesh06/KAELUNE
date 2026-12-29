@@ -72,7 +72,7 @@ export function Navbar() {
         aria-controls="section-nav"
         aria-label={expanded ? 'Close menu' : 'Open menu'}
         aria-expanded={expanded}
-        onClick={() => setExpanded((open) => !open)}
+        onClick={() => { setOpenMenu(null); setExpanded((open) => !open); }}
       >
         {expanded ? <X size={20} /> : <Menu size={20} />}
       </button>
@@ -102,8 +102,8 @@ export function Navbar() {
               key={item.label}
               className="nav-dropdown-wrap"
               data-open={isOpen}
-              onMouseEnter={() => { if (!expanded) handleEnter(item.label); }}
-              onMouseLeave={() => { if (!expanded) handleLeave(); }}
+              onMouseEnter={() => { if (matchMedia('(min-width:741px) and (hover:hover)').matches) handleEnter(item.label); }}
+              onMouseLeave={() => { if (matchMedia('(min-width:741px) and (hover:hover)').matches) handleLeave(); }}
             >
               <div className="nav-dropdown-trigger-row">
                 <Link
@@ -111,7 +111,7 @@ export function Navbar() {
                   className={isCurrent ? 'is-current' : undefined}
                   aria-expanded={isOpen}
                   aria-haspopup="true"
-                  onFocus={() => handleEnter(item.label)}
+                  onFocus={() => { if (!expanded) handleEnter(item.label); }}
                 >
                   {item.label}
                 </Link>
@@ -152,7 +152,7 @@ export function Navbar() {
       </nav>
 
       <Link className="glass-button" to="/products/sakhi">
-        Explore Sakhi <ArrowUpRight />
+        Sakhi Beta <ArrowUpRight />
       </Link>
     </header>
   );

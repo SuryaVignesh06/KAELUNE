@@ -7,7 +7,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 export function AboutPage() {
   useDocumentMeta(
     'About KAELUNE — An AI company based in India',
-    'KAELUNE is an AI company based in India building Sakhi, expected by the end of January 2027, and CA CRM, launching by the end of February 2027.'
+    'KAELUNE is an AI company based in India building Sakhi Beta and FinIntel.'
   );
 
   return (
@@ -20,8 +20,7 @@ export function AboutPage() {
             and messages waiting for a clear draft.
           </p>
           <p className="t-body" style={{ marginTop: '18px' }}>
-            Sakhi is our desktop AI companion, expected to be ready by the end of January 2027. CA
-            CRM is in quiet development and will launch by the end of February 2027.
+            Our desktop companion Sakhi is in beta testing. We’re also building FinIntel for chartered accountants in India.
           </p>
         </div>
       </Section>

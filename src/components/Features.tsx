@@ -101,9 +101,9 @@ export function Features() {
   return (
     <section className="feature-book" id="workflow">
       <div className="studio-heading">
-        <span>Inside Sakhi</span>
+        <span>Inside Sakhi Beta</span>
         <h2>From a task to a reply.</h2>
-        <p>Expected by the end of January 2027. Preview the flow with sample notes.</p>
+        <p>Test the browser preview with sample notes before the desktop release.</p>
       </div>
       <div className="feature-stack">
         {stories.map((item, index) => (

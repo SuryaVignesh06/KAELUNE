@@ -67,10 +67,9 @@ export function SakhiIntro() {
       aria-labelledby="what-is-sakhi-title"
     >
       <div className="loopsii-intro-grid">
-        <span className="loopsii-hand">What is Sakhi</span>
+        <span className="loopsii-hand">What is Sakhi Beta?</span>
         <h2 id="what-is-sakhi-title">
-          Sakhi helps people organize tasks, notes and follow-ups in a compact desktop widget.
-          There’s less to juggle and more room to do the work.
+          Test a sample workday in Sakhi Beta. Check off a task, find the decision in a meeting note and edit the follow-up before you copy it.
         </h2>
 
         <div className="loopsii-orbit-stage" aria-hidden="true">

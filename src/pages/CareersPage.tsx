@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, MessageCircle, MousePointer2, SquareCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { CareerForm } from '../components/CareerForm';
 import { CAREER_OPENINGS } from '../data/company';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import '../styles/careers.css';
@@ -19,14 +20,14 @@ function Sketch() {
 }
 
 export function CareersPage() {
-  useDocumentMeta('Careers at KAELUNE', 'Learn about the team building Sakhi and CA CRM in India and see current opportunities at KAELUNE.');
+  useDocumentMeta('Careers at KAELUNE', 'Learn about the team building Sakhi Beta and FinIntel in India and see current opportunities at KAELUNE.');
   return (
     <div className="careers">
       <section className="careers-intro">
         <div>
           <span>Careers at KAELUNE</span>
           <h1>Build AI for <em>everyday work.</em></h1>
-          <p>We’re a team in India building Sakhi and CA CRM. Our work starts with small moments, like turning a rough voice note into a reply someone can check and send.</p>
+          <p>We’re a team in India building Sakhi Beta and FinIntel. Our work starts with small moments, like turning a rough voice note into a reply someone can check and send.</p>
           <a href="#openings">Current openings <ArrowDown size={18}/></a>
         </div>
         <Sketch />
@@ -45,11 +46,12 @@ export function CareersPage() {
               <h3>There are no open roles listed right now.</h3>
               <p>We’ll post new positions here with the location, responsibilities and how to apply. In the meantime, you can explore our products or ask the team a question.</p>
               <Link to="/products">Explore our products <ArrowUpRight size={18}/></Link>
-              <Link to="/contact">Contact the team <ArrowUpRight size={18}/></Link>
+              <a href="#introduce">Introduce yourself <ArrowUpRight size={18}/></a>
             </>
           )}
         </div>
       </section>
+      <CareerForm />
     </div>
   );
 }

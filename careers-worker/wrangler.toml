@@ -1,0 +1,12 @@
+name = "kaelune-careers"
+main = "worker.mjs"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SITE_ORIGINS = "https://kaelune.com,https://www.kaelune.com,https://suryavignesh06.github.io"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "8126"
+simple = { limit = 4, period = 60 }

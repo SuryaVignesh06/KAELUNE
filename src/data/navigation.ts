@@ -20,11 +20,11 @@ export function getPrimaryNav(): NavItem[] {
       label: p.name,
       description: p.tagline,
       to: p.href,
-      badge: p.slug === 'sakhi' ? 'Jan 2027' : 'Feb 2027',
+      badge: p.slug === 'sakhi' ? 'Beta' : 'Upcoming',
     })),
     {
       label: 'All Products',
-      description: 'Compare Sakhi and upcoming releases.',
+      description: 'Compare Sakhi Beta and FinIntel.',
       to: '/products',
     },
     { label: 'Roadmap', description: 'See our planned releases.', to: '/#roadmap' },
@@ -93,7 +93,7 @@ export function getFooterColumns(): FooterColumn[] {
     {
       title: 'Products',
       links: [
-        ...PRODUCTS.map((product) => ({ label: product.name, to: product.href })),
+        ...PRODUCTS.map((product) => ({ label: product.featured ? 'Sakhi Beta' : product.name, to: product.href })),
         { label: 'All products', to: '/products' },
         { label: 'Roadmap', to: '/#roadmap' },
         { label: 'Help & support', to: '/support' },

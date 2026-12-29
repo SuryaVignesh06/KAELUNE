@@ -9,20 +9,18 @@ export function ProductIntro({ standalone = false }: { standalone?: boolean }) {
   return (
     <div className="product-intro intro-sakhi" ref={ref} data-visible={visible}>
       <div className="intro-copy">
-        <div className="launch-line"><span>Expected by end of Jan 2027</span></div>
+        <div className="launch-line"><span>In beta testing · Browser preview</span></div>
         <Title>About <em>Sakhi</em></Title>
         <h3>An AI companion on your desktop.</h3>
         <p>
-          Say “Hey Sakhi” or type what’s on your plate. This desktop widget helps you
-          plan your day, turn meeting notes into clear tasks and draft replies you approve before
-          sharing.
+          Sakhi brings tasks, meeting notes and follow-ups into one desktop widget. Try the beta preview with sample data while we prepare the desktop release for the end of January 2027.
         </p>
         <div className="intro-actions">
           <Link className="glass-button primary-preview" to="#widget-preview">
-            Try the widget <ArrowDown />
+            Try Sakhi Beta <ArrowDown />
           </Link>
           <Link to={standalone ? '#demo' : '/products/sakhi'}>
-            {standalone ? 'More examples' : 'Explore Sakhi'} <ArrowUpRight size={17} />
+            {standalone ? 'More examples' : 'Explore Sakhi Beta'} <ArrowUpRight size={17} />
           </Link>
         </div>
       </div>

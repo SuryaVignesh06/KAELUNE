@@ -13,7 +13,7 @@ export function VoiceWave() {
   </div>;
 }
 
-function ProductArt({sakhi}:{sakhi:boolean}) {
+export function ProductArt({sakhi}:{sakhi:boolean}) {
   return <div aria-hidden="true" className={'product-sketch '+(sakhi?'voice-sketch':'folder-sketch')}>
     {sakhi ? <>
       <div className="voice-widget">
@@ -23,7 +23,7 @@ function ProductArt({sakhi}:{sakhi:boolean}) {
       <div className="paper-tag"><Mic/> Voice note</div>
       <div className="paper-tag"><Check/> Review on Thursday</div>
     </> : <>
-      <div className="folder"><div className="folder-back"/><div className="sheet"/><div className="sheet"><b>CA CRM</b><i/><i/><i/></div>
+      <div className="folder"><div className="folder-back"/><div className="sheet"/><div className="sheet"><b>FinIntel</b><i/><i/><i/></div>
         <div className="folder-front"><Emblem/><LockKeyhole/></div>
       </div>
       <div className="paper-tag"><Sparkles/> Coming soon</div>
@@ -36,7 +36,7 @@ export function ProductCards(){
     {PRODUCTS.map(product=><Link to={product.href} key={product.slug} id={product.isTeaser ? product.slug : undefined}>
       <ProductArt sakhi={!product.isTeaser}/>
       <div className="catalog-copy">
-        <div><h3>{product.name}</h3><ArrowUpRight/></div>
+        <div><h3>{product.name}{product.featured && <small className="beta-badge">Beta</small>}</h3><ArrowUpRight/></div>
         <p>{product.description}</p>
         <span>{product.availability}</span>
       </div>

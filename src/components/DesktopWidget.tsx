@@ -18,7 +18,7 @@ export function SakhiCard() {
     <div className="sakhi-card" aria-hidden="true">
       <div>
         <SakhiMascot color="#111111" size={16} animated={false} />
-        Sakhi <span>End of Jan 2027</span>
+        Sakhi <span>Beta</span>
       </div>
       <div className="sakhi-card-orb">
         <SakhiMascot color="#ffffff" size="56%" listening />
@@ -34,6 +34,7 @@ function WidgetDemo() {
   const [view, setView] = useState(0);
   const [done, setDone] = useState<number[]>([]);
   const [minimized, setMinimized] = useState(false);
+  const [draft, setDraft] = useState(message);
   const [copied, setCopied] = useState('');
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -45,7 +46,7 @@ function WidgetDemo() {
 
   async function copyDraft() {
     try {
-      await navigator.clipboard.writeText(message);
+      await navigator.clipboard.writeText(draft);
       setCopied('Draft copied');
     } catch {
       setCopied('Select the text to copy');
@@ -62,14 +63,14 @@ function WidgetDemo() {
     <TourFrame id="widget-preview">
       <div className="widget-desktop">
         {views.map((label, i) => <span className="widget-anchor" key={label} id={'sakhi-' + i} />)}
-        <div className="desktop-strip"><Monitor size={17} /> Desktop preview <Wifi size={16} /><BatteryFull size={18} /></div>
+        <div className="desktop-strip"><Monitor size={17} /> Sakhi Beta · Sample data <Wifi size={16} /><BatteryFull size={18} /></div>
         <div className="widget-center">
           <div className="widget" hidden={minimized}>
             <div className="widget-head">
               <div className="widget-mascot-badge">
                 <SakhiMascot color="#ffffff" size="62%" listening={!minimized} />
               </div>
-              <div><strong>Sakhi</strong><small>{['Your morning plan', 'From the team call', 'For your review'][view]}</small></div>
+              <div><strong>Sakhi <span className="beta-badge">Beta</span></strong><small>{['Your morning plan', 'From the team call', 'For your review'][view]}</small></div>
               <button onClick={() => { setMinimized(true); toggle.current?.focus(); }} aria-label="Minimize Sakhi"><Minus size={19} /></button>
             </div>
             <div className="widget-tabs" role="group" aria-label="Widget view">
@@ -100,8 +101,10 @@ function WidgetDemo() {
               )}
               {view === 2 && (
                 <>
-                  <small>To Rohan · Unsent</small><p>{message}</p>
-                  <button className="widget-next" onClick={copyDraft} aria-live="polite"><Copy size={15} />{copied || 'Copy draft'}</button>
+                  <small>To Rohan · Unsent</small>
+                  <textarea className="beta-draft" aria-label="Edit sample reply" value={draft} maxLength={500}
+                    onChange={event => { setDraft(event.target.value); setCopied(''); }}/>
+                  <button className="widget-next" disabled={!draft.trim()} onClick={copyDraft} aria-live="polite"><Copy size={15} />{copied || 'Copy draft'}</button>
                 </>
               )}
             </div>
@@ -121,7 +124,7 @@ export function DesktopWidget() {
     <section className="widget-section standalone" id="sakhi">
       <ProductIntro standalone />
       <WidgetDemo />
-      <p className="preview-caption">This browser preview uses sample notes and prepared replies. It can’t read your inbox or send messages.</p>
+      <p className="preview-caption">Beta preview · Try sample tasks and edit a reply. This demo uses prepared examples, has no live AI connection and can’t send messages.</p>
     </section>
   );
 }

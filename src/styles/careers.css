@@ -48,3 +48,20 @@
   .work-sketch { width: min(89%, 375px); margin: auto; }
   .careers-open { padding-top: 45px; gap: 22px; }
 }
+.career-form {background:#ebf2ef}
+.career-form>div>span {font:650 25px var(--hand);color:#326050}
+.career-form h2 {margin:10px 0 24px}
+.career-form form,.career-form>div {min-width:0}
+.career-form a {overflow-wrap:anywhere;display:inline;line-height:2.2;margin:0;padding:0}
+.career-form fieldset {margin:0;border:0;padding:0;display:grid;gap:18px;min-width:0}
+.career-form label {font-size:16px;display:grid;gap:6px;font-weight:550;min-width:0}
+.career-form input,.career-form textarea {box-sizing:border-box;display:block;width:100%;min-width:0;background:#ffffffba;border-radius:12px;padding:14px;border:1px solid #233b392a;color:#142828;font:400 16px/1.4 var(--font-sans);resize:vertical}
+.career-form [hidden] {display:none}
+.career-form .resume-file {display:flex;align-items:center;gap:14px;position:relative;padding:16px 20px;border:1px dashed #32605090;border-radius:12px;background:#fff9;overflow-wrap:anywhere}
+.resume-file small {display:block;color:#40594b;font-weight:450}
+.resume-file input {position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.resume-file:focus-within {outline:2px solid #326050}
+.career-form form p {font-size:15px}
+.career-form button {display:flex;gap:10px;align-items:center;justify-content:center;padding:15px 23px;background:#172731;color:white;border-radius:30px;justify-self:start}
+.career-form button:hover {background:#284d44}
+.career-form [role=status]:not(:empty) {margin-top:16px;padding:14px;background:white;border-radius:12px;overflow-wrap:anywhere}

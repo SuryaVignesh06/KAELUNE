@@ -31,6 +31,8 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          VITE_CAREERS_ENDPOINT: ${{ vars.VITE_CAREERS_ENDPOINT }}
         run: npm run build
 
       - name: Add SPA 404 fallback

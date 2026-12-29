@@ -4,13 +4,13 @@ import { Emblem } from '../components/BrandMark';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 /**
- * Dedicated CA CRM page intentionally keeps all internal workflows and features hidden
+ * Dedicated FinIntel page intentionally keeps all internal workflows and features hidden
  * prior to launch at the end of February 2027.
  */
 export function CrmPage() {
   useDocumentMeta(
-    'CA CRM — Launching end of Feb 2027 | KAELUNE',
-    'CA CRM is in quiet development at KAELUNE and scheduled to launch by the end of February 2027. Full details will be revealed at launch.'
+    'FinIntel — For chartered accountants | KAELUNE',
+    'FinIntel is in development at KAELUNE with a target launch in February 2027. Full details will be revealed at launch.'
   );
 
   return (
@@ -34,9 +34,9 @@ export function CrmPage() {
           <Emblem />
         </div>
 
-        <h1>CA CRM</h1>
+        <h1>FinIntel</h1>
         <p>
-          We’re building CA CRM for chartered accountants in India. Our target is the end of February 2027, when we plan to share the full product.
+          We’re building FinIntel for chartered accountants in India. Our target is the end of February 2027, when we plan to share the full product.
         </p>
 
         <div className="crm-stealth-actions">
@@ -44,7 +44,7 @@ export function CrmPage() {
             Ask to be notified <ArrowUpRight />
           </Link>
           <Link to="/products/sakhi" className="crm-stealth-secondary">
-            Explore Sakhi instead <ArrowUpRight size={17} />
+            Try Sakhi Beta <ArrowUpRight size={17} />
           </Link>
         </div>
       </div>

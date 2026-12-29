@@ -13,7 +13,7 @@ const USE_CASES = ['Daily planning', 'Meeting notes', 'Learning', 'Writing'];
 
 export function EarlyAccessForm({
   variant = 'inline',
-  heading = 'Get early access to Sakhi',
+  heading = 'Get Sakhi Beta updates',
   description = 'Leave your email. We will write when there is something real to try.',
   showUseCase = false,
 }: EarlyAccessFormProps) {
