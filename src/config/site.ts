@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   effectiveDate: (import.meta.env.VITE_EFFECTIVE_DATE as string | undefined)?.trim() ?? '',
   linkedinUrl: (import.meta.env.VITE_LINKEDIN_URL as string | undefined)?.trim() ?? '',
   githubUrl: (import.meta.env.VITE_GITHUB_URL as string | undefined)?.trim() ?? '',
-  siteUrl: ((import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ?? 'https://kaelune.com').replace(/\/+$/, ''),
+  siteUrl: ((import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ?? 'https://kaelune.in').replace(/\/+$/, ''),
 };
 
 export interface SubmissionResult {
