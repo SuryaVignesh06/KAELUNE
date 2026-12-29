@@ -1,79 +1,115 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Wordmark } from './BrandMark';
-import { Robot } from './Robot';
-import { Sculpture } from './Sculpture';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { CalendarDays, ClipboardCheck, Clock, FileText, ListChecks, Mail, MessageCircle, Pencil } from 'lucide-react';
+import { Emblem } from './BrandMark';
+import { Reveal } from './Reveal';
 
-const slides = [
-  {
-    label: 'AI for everyday work',
-    copy: 'We’re building Sakhi, an AI assistant that turns rough notes into plans and drafts you can review.',
-    action: 'Watch the demo',
-    href: '/#sakhi',
-  },
-  {
-    label: 'Meet Sakhi',
-    copy: 'Try four example tasks, from planning your morning to writing a difficult message.',
-    action: 'Try examples',
-    href: '/products/sakhi#demo',
-  },
-  {
-    label: 'Human oversight',
-    copy: 'Who checks the draft? Who decides what gets sent? Our design starts with you.',
-    action: 'Responsible AI',
-    href: '/innovation/responsible-ai',
-  },
+const topics = ['notes', 'plans', 'meetings', 'drafts'];
+const icons = [CalendarDays, FileText, ListChecks, Clock, Mail, ClipboardCheck, MessageCircle, Pencil];
+const patterns = [
+  'sgl tcqdnsa',
+  ' odatbsqggl',
+  'gbttlpcsd a',
 ];
+const colors = ['sky','sage','coral','lime','sand','sage','lime','coral','sand','blue','lime','sand','lime','sky','coral','sky','coral','sky','sage','sage','lime','blue','sage','lemon','sand','sage','coral','sage','lemon','sky','lime','coral','lemon'];
+
+function TileField({ phase }: { phase: number }) {
+  return (
+    <div className="tile-field" aria-hidden="true">
+      <div className="tile-window">
+        {patterns.map((row,y) => (
+          <div className="tile-row" key={y}>
+            {[...row].map((_, x) => {
+              const i = y*11 + x;
+              const symbol = i === 16;
+              const pos = (x + phase * (y === 1 ? 9 : 2)) % 11;
+              const type = symbol ? 'o' : patterns[(y + phase) % 3][pos];
+              return (
+                <div className="tile" key={i} style={{'--order': (i * 7) % 13} as CSSProperties}>
+                  <div className={`shape shape-${type.trim()}`}
+                    style={{ backgroundColor: symbol ? 'var(--coral)' : `var(--${colors[(pos + 11*y + 3*phase) % colors.length]})` }}>
+                    {symbol && <Emblem />}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <span className="axis axis-a">Notes</span>
+      <span className="axis axis-b">Planning</span>
+      <span className="axis axis-c">Learning</span>
+      <span className="axis axis-d">Communication</span>
+    </div>
+  );
+}
 
 export function HomeHero() {
-  const [index, setIndex] = useState(0);
-  const slide = slides[index];
-  function changeSlide(direction: number) {
-    setIndex((i) => (i + direction + slides.length) % slides.length);
-  }
+  const [phase, setPhase] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const intro = useRef<HTMLDivElement>(null);
+  const [opening] = useState(() => !location.hash && window.scrollY < 10);
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const timer = setInterval(() => {
+      if (!media.matches && !document.hidden && window.scrollY < innerHeight) {
+        setPhase(p => (p + 1) % 12);
+      }
+    }, 3300);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!ref.current || !intro.current) return;
+      const progress = Math.min(1, Math.max(0, -ref.current.getBoundingClientRect().top / ref.current.offsetHeight));
+      ref.current.style.setProperty('--travel', String(media.matches ? 0 : progress));
+      intro.current.style.setProperty('--arrival', String(media.matches ? 1 : Math.min(1, progress * 1.4)));
+    };
+    const request = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    media.addEventListener('change', request);
+    return () => {
+      clearInterval(timer);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', request);
+      window.removeEventListener('resize', request);
+      media.removeEventListener('change', request);
+    };
+  }, []);
 
   return (
-    <section className="masthead" data-surface="light" aria-label="Introducing KAELUNE">
-      <div className="mast-grid">
-        <div className="registration" aria-hidden="true"><i /><i /></div>
-        <div className="mast-type">
-          <div className="mast-ticks" aria-hidden="true" />
-          <h1><span className="sr-only">KAELUNE</span><Wordmark /></h1>
-          <div className="mast-ticks"><span key={index}>{slide.label}</span></div>
+    <>
+      {opening && <div className="curtain" aria-hidden="true"><div><Emblem /></div></div>}
+      <header className="opening" ref={ref}>
+        <div className="hero-words">
+          <h1>
+            <span className="sr-only">Sakhi, an AI assistant for your notes, plans, meetings and drafts.</span>
+            <span aria-hidden="true">One AI for<br />your{' '}
+              <span className="rotating-word" key={phase}>
+                {[...topics[phase % topics.length]].map((letter,i) =>
+                  <span key={i} style={{animationDelay: i * 38 + 'ms'}}>{letter}</span>)}
+              </span>
+            </span>
+          </h1>
+          <p>Meet Sakhi, an AI assistant in development at KAELUNE. Turn rough notes into a plan or a draft you can review.</p>
         </div>
-        <div className="mast-stage">
-          <div className="mast-info">
-            <div className="mast-slide" aria-live="polite" aria-atomic="true">
-              <div key={index}>
-                <p>{slide.copy}</p>
-                <Link className="action-link" to={slide.href}>
-                  {slide.action}
-                  {index === 0 ? <Play size={16} fill="currentColor" aria-hidden="true" /> : <ArrowUpRight size={19} aria-hidden="true" />}
-                </Link>
-              </div>
-            </div>
-            <a href="#sakhi" className="scroll-cue"><ArrowDown size={18} aria-hidden="true" />Scroll to explore</a>
+        <div className="hero-drawing"><TileField phase={phase} /></div>
+      </header>
+      <section id="why-sakhi" className="graph-paper introduction" ref={intro}>
+        <p className="hand">What is Sakhi?</p>
+        <Reveal><h2>Sakhi helps you find the decisions, deadlines and open questions in your meeting notes, then drafts a follow-up for your team.</h2></Reveal>
+        <div className="orbit-line">
+          <div className="orbit" aria-hidden="true">
+            <div className="orbit-center"><Emblem /></div>
+            {icons.map((Icon,i) => (
+              <span key={i} style={{'--angle': i * 45 + 'deg', '--tile-color': `var(--${colors[i]})`} as CSSProperties}>
+                <Icon size={16} strokeWidth={2.6} />
+              </span>
+            ))}
           </div>
-          <div className="mast-portrait" aria-hidden="true">
-            <Robot scene={index} />
-          </div>
-          <div className="mast-side">
-            <div className="mast-gallery">
-              <div className="viewfinder" aria-hidden="true">
-                <Sculpture index={index} />
-                <i /><i /><i /><i />
-              </div>
-              <div className="slide-controls">
-                <button type="button" aria-label="Previous slide" onClick={() => changeSlide(-1)}><ArrowLeft size={18} /></button>
-                <span aria-label={`Slide ${index + 1} of ${slides.length}`}>0{index + 1} <b>/</b> 0{slides.length}</span>
-                <button type="button" aria-label="Next slide" onClick={() => changeSlide(1)}><ArrowRight size={18} /></button>
-              </div>
-            </div>
-            <div className="barcode" aria-hidden="true" />
-          </div>
+          <Reveal><p>You check the details, make changes and decide what to share. See how it works with a sample meeting below.</p></Reveal>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

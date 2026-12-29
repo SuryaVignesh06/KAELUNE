@@ -65,13 +65,13 @@ export function SakhiStory() {
               onClick={() => select(i)} aria-controls="example-scene">
               <span className="story-number">0{i+1}</span>
               <span>{item.title}</span>
-              <span className="step-caption"><span>{item.body}</span></span>
+              <span className="step-caption" aria-hidden={scene !== i}><span>{item.body}</span></span>
             </button>
           ))}
           <Link to="/products/sakhi#demo" className="text-link">Try more examples <ArrowUpRight size={17} /></Link>
         </div>
         <div className="story-stage" data-running={running || last} ref={stage} data-scene={scene}>
-          <div className="story-frame" id="example-scene" aria-live={playing ? 'off' : 'polite'}>
+          <div className="story-frame" data-visible={visible} id="example-scene" aria-live={playing ? 'off' : 'polite'}>
             <div className="story-guide">
               <i /><i /><Robot guide scene={scene} paused={!visible || (!playing && !last)} />
             </div>

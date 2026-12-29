@@ -2,13 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AccordionRow } from '../components/AccordionRow';
 import { HomeHero } from '../components/HomeHero';
-import {
-  CollaborationSection,
-  CompanyOverviewSection,
-  EverydayImpactSection,
-  PrinciplesSection,
-  TechnologySection,
-} from '../components/HomeSections';
+import { MeetingScene, FeatureStack, CompanyLinks } from '../components/HomeSections';
 import { Reveal } from '../components/Reveal';
 import { SakhiStory } from '../components/SakhiStory';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -16,7 +10,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 const questions = [
   {
     title: 'Can I use Sakhi today?',
-    answer: 'Sakhi is in development. You can explore four sample tasks on the product page without creating an account. A public release date and pricing have yet to be announced.',
+    answer: 'Sakhi is in development. You can explore four sample tasks on the product page without creating an account. We haven’t announced pricing or a release date.',
     link: 'Explore the preview', to: '/products/sakhi#demo',
   },
   {
@@ -45,16 +39,14 @@ export function HomePage() {
   return (
     <div className="home">
       <HomeHero />
+      <MeetingScene />
       <SakhiStory />
-      <CompanyOverviewSection />
-      <EverydayImpactSection />
-      <TechnologySection />
-      <PrinciplesSection />
-      <CollaborationSection />
-      <section className="band answers" data-surface="light" aria-labelledby="answers-title">
+      <FeatureStack />
+      <CompanyLinks />
+      <section id="faq" className="band answers" data-surface="light" aria-labelledby="answers-title">
         <Reveal>
-          <p className="chapter">Common questions</p>
-          <h2 id="answers-title">Before you<br /> try Sakhi<span>.</span></h2>
+          <p className="chapter">FAQ</p>
+          <h2 id="answers-title">Questions about<br /> Sakhi.</h2>
         </Reveal>
         <div className="hairline-list">
           {questions.map(({ title, answer, to, link }, i) => (

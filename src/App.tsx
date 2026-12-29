@@ -17,7 +17,7 @@ import { SupportPage } from './pages/SupportPage';
 import { TechnologyPage } from './pages/TechnologyPage';
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -28,15 +28,12 @@ function ScrollToTop() {
       }
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }
 
 export function App() {
-  const { pathname } = useLocation();
-  const isSakhiPage = pathname === '/products/sakhi';
-
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -71,7 +68,7 @@ export function App() {
         </Routes>
       </main>
 
-      <Footer showFinalCta={!isSakhiPage && pathname !== '/'} />
+      <Footer />
     </>
   );
 }

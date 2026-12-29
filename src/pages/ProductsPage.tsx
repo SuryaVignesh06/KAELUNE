@@ -2,13 +2,14 @@ import { HeroGrid } from '../components/HeroGrid';
 import { Button } from '../components/Button';
 import { Section } from '../components/Section';
 import { StatusBadge } from '../components/StatusBadge';
+import { SITE_CONFIG } from '../config/site';
 import { PRODUCTS } from '../data/company';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function ProductsPage() {
   useDocumentMeta(
     'Products — KAELUNE',
-    'One vision. Endless possibilities. Explore KAELUNE’s evolving ecosystem of intelligent products starting with Sakhi.'
+    'Explore Sakhi, an AI assistant in development at KAELUNE.'
   );
 
   return (
@@ -16,10 +17,9 @@ export function ProductsPage() {
       <Section surface="dark" padding="none" className="hero-band">
         <HeroGrid offset={0} />
         <div className="hero-content">
-          <h1 className="t-h1-page">One vision. Endless possibilities.</h1>
+          <h1 className="t-h1-page">What we’re building.</h1>
           <p className="t-lead hero-sub">
-            We are building an evolving ecosystem of intelligent products, each designed to address
-            meaningful challenges and improve everyday experiences.
+            Our first product, Sakhi, is designed to turn scattered notes into drafts, plans and next steps that you can check.
           </p>
         </div>
       </Section>
@@ -40,9 +40,11 @@ export function ProductsPage() {
                   <Button to={product.href} variant="primary" size="sm" withArrow>
                     {product.ctaLabel}
                   </Button>
-                  <Button to="/contact/access" variant="secondary" size="sm">
-                    Request Early Access
-                  </Button>
+                  {SITE_CONFIG.formEndpoint && (
+                    <Button to="/contact/access" variant="secondary" size="sm">
+                      Request early access
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>

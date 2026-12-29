@@ -1,362 +1,161 @@
-import { ArrowUpRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Check, FileText, Send, Sun, Sunset } from 'lucide-react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  BRAND_PRINCIPLES,
-  COMPANY_MILESTONES,
-  PRODUCTS,
-  TECH_CAPABILITIES,
-} from '../data/company';
-import { AccordionRow } from './AccordionRow';
-import { Button } from './Button';
-import { RealLifeIndex } from './RealLifeIndex';
+import { SAKHI_SCENARIOS } from '../data/sakhi';
 import { Reveal } from './Reveal';
+import { Robot } from './Robot';
 
-const COLLABORATION_PATHWAYS = [
+const questions = ['Who’s sending the copy?', 'Was it Friday?', 'Which draft?', 'Who’s on support?', 'Did we agree on that?', 'Where are my notes?', 'What do I tell the team?'];
+
+export function MeetingScene() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const panel = ref.current!;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const rect = panel.getBoundingClientRect();
+      const enter = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight * .85)));
+      const exit = Math.max(0, Math.min(1, -rect.top / (rect.height * .7)));
+      panel.style.setProperty('--enter', String(enter));
+      panel.style.setProperty('--exit', String(exit));
+    };
+    const update = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  return (
+    <div className="meeting-scene" ref={ref}>
+      <div className="meeting-board">
+        <Robot scene={0} />
+        <div className="meeting-guide">
+          <p>One meeting.<br />Seven questions.</p>
+          <div className="questions-cloud">
+            {questions.map((q,i) => (
+              <span key={q} style={{'--i': i, '--drift': i%2 ? -1 : 1} as CSSProperties}>{q}</span>
+            ))}
+          </div>
+          <p>What goes in<br />the follow-up?</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const features = [
   {
-    index: '01',
-    title: 'Research collaborations',
-    copy: 'Conversations with researchers and builders exploring human-first AI workflows, verification, and calm interfaces.',
-    cta: 'Start a conversation',
-    to: '/contact',
+    title: 'Plan a busy morning', color: 'sky',
+    copy: 'Decide which replies can wait, group errands into one trip and leave room to focus.',
+    points: ['Two urgent replies', 'One block of quiet time', 'A single errand route'],
   },
   {
-    index: '02',
-    title: 'Technology partnerships',
-    copy: 'Thoughtful integrations and infrastructure partnerships aligned with transparent, privacy-first software.',
-    cta: 'Discuss a partnership',
-    to: '/contact',
+    title: 'Make sense of meeting notes', color: 'lime',
+    copy: 'See what the team agreed on, what still needs an answer and who owns the next step.',
+    points: ['Decisions in plain language', 'Open questions kept visible', 'Missing owners flagged'],
   },
   {
-    index: '03',
-    title: 'Sakhi early access',
-    copy: 'Explore our flagship product in development and get notified when initial testing cohorts open.',
-    cta: 'Explore Sakhi',
-    to: '/products/sakhi',
+    title: 'Learn in short sessions', color: 'coral',
+    copy: 'Fit a new subject into four evenings. Each session ends with a question you can answer in your own words.',
+    points: ['45 minutes per evening', 'A practical example each day', 'A quick check for understanding'],
+  },
+  {
+    title: 'Draft a difficult reply', color: 'sage',
+    copy: 'Decline extra work while keeping the relationship warm. Start with a draft you can edit before you share it.',
+    points: ['State the decision early', 'Keep the tone respectful', 'Review before sharing'],
   },
 ];
 
-export function CompanyOverviewSection() {
+function Example({ index }: { index: number }) {
+  if (index === 0) return (
+    <div className="sample schedule">
+      <h4>Your morning <Sun /></h4>
+      {['Reply to two messages', 'Confirm appointment', 'Focus time', 'Pick up parcel'].map((name,i) =>
+        <div key={name}><time>{['09:10','09:30','10:00','11:45'][i]}</time><span>{name}</span></div>
+      )}
+    </div>
+  );
+  if (index === 1) return (
+    <div className="sample brief">
+      <h4>Team brief <FileText /></h4>
+      <div><b>Decided</b> Start with onboarding</div>
+      <div><b>Open</b> Support handoff date</div>
+      <div><b>Next</b> Assign a reviewer</div>
+    </div>
+  );
+  if (index === 2) return (
+    <div className="sample lessons">
+      <h4>Four evenings <Sunset /></h4>
+      {['Income statements','Balance sheets','Cash flow','Putting it together'].map((item,i) =>
+        <div key={item}><span>0{i+1}</span>{item}<Check size={15} /></div>
+      )}
+    </div>
+  );
   return (
-    <section
-      id="company"
-      data-surface="light"
-      className="home-section band band-top-rule"
-      aria-labelledby="company-overview-title"
-    >
-      <div className="home-split">
-        <Reveal className="home-sticky-rail">
-          <p className="chapter">Who we are</p>
-          <h2 id="company-overview-title" className="home-section-title">
-            Technology should make life simpler<span>.</span>
-          </h2>
-          <Link to="/about" className="text-link">
-            About KAELUNE <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </Reveal>
-
-        <Reveal delay={80}>
-          <p className="company-copy">
-            KAELUNE is an independent artificial intelligence product company focused on
-            building original software that simplifies everyday human experiences.
-          </p>
-          <p className="company-subcopy">
-            We build our own products—starting with Sakhi—rather than operating as a client
-            services agency or outsourcing shop. Every system is shaped around clarity,
-            restraint, and keeping people in control of the final decision.
-          </p>
-
-          <div className="company-pillars">
-            <div className="company-pillar">
-              <div className="company-pillar-label">Mission</div>
-              <p>
-                To transform the possibilities of artificial intelligence into practical,
-                accessible products that improve how people live, work, and interact with
-                technology.
-              </p>
-            </div>
-            <div className="company-pillar">
-              <div className="company-pillar-label">Vision</div>
-              <p>
-                A future where intelligence feels like a natural extension of everyday life,
-                helping people achieve more while carrying less complexity.
-              </p>
-            </div>
-          </div>
-
-          <div className="company-milestones" aria-label="Company milestones">
-            {COMPANY_MILESTONES.map((item) => (
-              <div key={item.phase} className="company-milestone-row">
-                <span className="company-milestone-phase">{item.phase}</span>
-                <div>
-                  <h3 className="company-milestone-title">{item.title}</h3>
-                  <p className="company-milestone-detail">{item.detail}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {PRODUCTS.length > 1 && (
-            <div className="ecosystem-strip" aria-label="Product ecosystem">
-              {PRODUCTS.map((product) => (
-                <div key={product.slug} className="ecosystem-item">
-                  <div className="company-pillar-label">{product.availability}</div>
-                  <h3 className="company-milestone-title">{product.name}</h3>
-                  <p className="company-milestone-detail">{product.description}</p>
-                  <Link to={product.href} className="text-link" style={{ marginTop: '14px' }}>
-                    {product.ctaLabel} <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          )}
-        </Reveal>
-      </div>
-    </section>
+    <div className="sample letter">
+      <h4>Draft reply <Send /></h4>
+      <p>Thanks for thinking of me. I can’t take on the extra work right now, but I’d be happy to revisit it once this milestone wraps up.</p>
+      <small>Draft · Unsent</small>
+    </div>
   );
 }
 
-export function EverydayImpactSection() {
+export function CompanyLinks() {
   return (
-    <section
-      id="everyday"
-      data-surface="alabaster"
-      className="home-section home-stone band band-top-rule"
-      aria-labelledby="everyday-title"
-    >
-      <div className="home-section-head">
-        <Reveal>
-          <p className="chapter">Built for real life</p>
-          <h2 id="everyday-title" className="home-section-title">
-            Intelligence that fits<br />into your world<span>.</span>
-          </h2>
+    <div className="company-links">
+      <div><p className="hand">Inside KAELUNE</p><h2>How we build.</h2></div>
+      {[
+        ['/about', 'Our story', 'Why we started with everyday tasks.', 'blue'],
+        ['/innovation/responsible-ai', 'Your control', 'Where we plan to ask for approval.', 'lime'],
+        ['/innovation/technology', 'Technology', 'How we break a request into steps.', 'coral'],
+      ].map(([to, title, text, color], i) => (
+        <Reveal key={to} delay={i * 100}>
+          <Link to={to} style={{background: `var(--${color})`}}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              {i === 0 && Array.from({length: 12},(_,n) => <ellipse key={n} cx="50" cy="27" rx="8" ry="26" transform={`rotate(${n*30} 50 50)`}/>)}
+              {i === 1 && [0,90,180,270].map(n => <path key={n} transform={`rotate(${n} 50 50)`} d="M5 5H41L31 15 47 31 31 47 15 31 5 41Z"/>)}
+              {i === 2 && <path d="M2 2H17A33 33 0 0 0 83 2H98V98H83A33 33 0 0 0 17 98H2Z" />}
+            </svg>
+          </Link>
         </Reveal>
-        <Reveal delay={80}>
-          <p className="home-section-lead">
-            Select a part of the day to see where friction builds up—and how Sakhi is
-            designed to step in quietly.
-          </p>
-        </Reveal>
-      </div>
+      ))}
+    </div>
+  );
+}
 
-      <Reveal delay={100}>
-        <RealLifeIndex />
+export function FeatureStack() {
+  return (
+    <section className="features" id="features">
+      <Reveal>
+        <p className="hand">Explore the preview</p>
+        <h2>Four tasks to try<br />with Sakhi.</h2>
       </Reveal>
-    </section>
-  );
-}
-
-export function TechnologySection() {
-  return (
-    <section
-      id="technology"
-      data-surface="dark"
-      className="home-section home-tech band"
-      aria-labelledby="technology-title"
-    >
-      <div className="home-split">
-        <Reveal className="home-sticky-rail">
-          <p className="chapter">Innovation &amp; technology</p>
-          <h2 id="technology-title" className="home-section-title">
-            Engineered to finish the task<span>.</span>
-          </h2>
-          <p className="home-section-lead">
-            Six technical foundations behind Sakhi—designed to move from messy language to
-            clear, inspectable work you approve.
-          </p>
-          <Link to="/innovation/technology" className="text-link">
-            Explore our technology <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </Reveal>
-
-        <Reveal delay={80} className="hairline-list">
-          {TECH_CAPABILITIES.map((cap, index) => (
-            <AccordionRow key={cap.title} title={cap.title} defaultOpen={index === 0}>
-              <div className="tech-detail-grid">
-                <div>
-                  <span className="tech-detail-label">What it means</span>
-                  <p>{cap.meaning}</p>
-                </div>
-                <div>
-                  <span className="tech-detail-label">Why it matters</span>
-                  <p>{cap.matters}</p>
-                </div>
-                <div>
-                  <span className="tech-detail-label">How it contributes</span>
-                  <p>{cap.contribution}</p>
-                </div>
-              </div>
-            </AccordionRow>
-          ))}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function PrinciplesSection() {
-  const storyRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [progress, setProgress] = useState(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [reached, setReached] = useState<boolean[]>(() =>
-    BRAND_PRINCIPLES.map((_, idx) => idx === 0)
-  );
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches) {
-      setProgress(1);
-      setActiveIndex(BRAND_PRINCIPLES.length - 1);
-      setReached(BRAND_PRINCIPLES.map(() => true));
-      return;
-    }
-
-    let rafId = 0;
-
-    const update = () => {
-      rafId = 0;
-      const track = storyRef.current;
-      if (!track) return;
-
-      const rect = track.getBoundingClientRect();
-      const viewportH = window.innerHeight || 1;
-      const triggerY = viewportH * 0.68;
-
-      const raw = (triggerY - rect.top) / Math.max(rect.height, 1);
-      const clamped = Math.max(0, Math.min(1, raw));
-      setProgress(clamped);
-
-      let latestActive = 0;
-      const nextReached = BRAND_PRINCIPLES.map((_, idx) => {
-        const el = itemRefs.current[idx];
-        if (!el) return idx === 0;
-        const itemRect = el.getBoundingClientRect();
-        const nodeY = itemRect.top + 38;
-        const isPassed = nodeY <= triggerY || clamped >= 0.99;
-        if (isPassed) latestActive = idx;
-        return isPassed;
-      });
-
-      setActiveIndex(latestActive);
-      setReached((prev) =>
-        prev.every((val, i) => val === nextReached[i]) ? prev : nextReached
-      );
-    };
-
-    const schedule = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, []);
-
-  return (
-    <section
-      id="principles"
-      data-surface="light"
-      className="home-section home-principles band"
-      aria-labelledby="principles-title"
-    >
-      <div className="home-split">
-        <div className="home-sticky-rail">
-          <p className="chapter">Our principles</p>
-          <h2 id="principles-title" className="home-section-title">
-            Built differently.<br />Built with purpose<span>.</span>
-          </h2>
-          <p className="home-section-lead">
-            Four standards that shape every product decision at KAELUNE.
-          </p>
-
-          <div className="principle-story-counter" aria-live="polite">
-            <span className="principle-counter-current">0{activeIndex + 1}</span>
-            <span className="principle-counter-sep">/</span>
-            <span>0{BRAND_PRINCIPLES.length}</span>
-            <span className="principle-counter-track" aria-hidden="true">
-              <i style={{ transform: `scaleX(${Math.max(0.08, progress)})` }} />
-            </span>
-          </div>
-        </div>
-
-        <div ref={storyRef} className="principle-story">
-          <div className="principle-story-rail" aria-hidden="true">
-            <i
-              className="principle-story-line"
-              style={{ transform: `scaleY(${progress})` }}
-            />
-          </div>
-
-          <div className="principle-story-list">
-            {BRAND_PRINCIPLES.map((principle, index) => {
-              const isReached = reached[index];
-              const isCurrent = index === activeIndex;
-              return (
-                <article
-                  key={principle.title}
-                  ref={(el) => {
-                    itemRefs.current[index] = el as HTMLDivElement | null;
-                  }}
-                  className={`principle-story-item ${isReached ? 'is-reached' : ''} ${
-                    isCurrent ? 'is-current' : ''
-                  }`}
-                >
-                  <span className="principle-story-node" aria-hidden="true" />
-                  <span className="principle-index">0{index + 1}</span>
-                  <h3 className="principle-heading">{principle.title}</h3>
-                  <p className="principle-copy">{principle.body}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function CollaborationSection() {
-  return (
-    <section
-      id="collaboration"
-      data-surface="dark"
-      className="home-section band"
-      aria-labelledby="collaboration-title"
-    >
-      <div className="home-section-head">
-        <Reveal>
-          <p className="chapter">Work with us</p>
-          <h2 id="collaboration-title" className="home-section-title">
-            The future is built together<span>.</span>
-          </h2>
-        </Reveal>
-        <Reveal delay={80}>
-          <Button to="/contact" variant="primary" withArrow>
-            Connect with us
-          </Button>
-        </Reveal>
-      </div>
-
-      <Reveal delay={100} className="collab-grid">
-        {COLLABORATION_PATHWAYS.map((pathway) => (
-          <div key={pathway.title} className="collab-cell">
-            <div>
-              <span className="collab-index">{pathway.index}</span>
-              <h3 className="collab-title">{pathway.title}</h3>
-              <p className="collab-copy">{pathway.copy}</p>
+      <div className="deck">
+        {features.map((item,i) => (
+          <article key={item.title} className="feature-sheet"
+            style={{'--i':i,'--card':`var(--${item.color})`} as CSSProperties}>
+            <div className="sheet-copy">
+              <span className="hand">{i+1}/4</span>
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+              <ul>{item.points.map(p => <li key={p}>{p}</li>)}</ul>
+              <Link to={`/products/sakhi?example=${SAKHI_SCENARIOS[i].id}#demo`}>
+                Try this example <ArrowUpRight size={17} />
+              </Link>
             </div>
-            <Link to={pathway.to} className="text-link" style={{ width: 'fit-content' }}>
-              {pathway.cta} <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
+            <div className="sheet-art">
+              <Reveal><Example index={i} /></Reveal>
+            </div>
+          </article>
         ))}
-      </Reveal>
+      </div>
     </section>
   );
 }

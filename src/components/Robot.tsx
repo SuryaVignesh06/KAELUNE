@@ -22,7 +22,6 @@ export function Robot({ scene, guide = false, paused = false }: RobotProps) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const size = guide ? 400 : 1024;
     let frame = 0, visible = false, t = 0, last = 0;
     let gazeX = 0, gazeY = 0, x = 0, y = 0;
     let robot: ReturnType<typeof buildRobot> | undefined;
@@ -63,6 +62,7 @@ export function Robot({ scene, guide = false, paused = false }: RobotProps) {
       if (!visible) return;
       if (!robot) {
         if (!canvas!.getContext('webgl2', { alpha: true, antialias: true })) return;
+        const size = Math.min(guide ? 400 : 1024, Math.ceil(canvas!.clientWidth * Math.min(devicePixelRatio, 2)));
         renderer = new Renderer({ canvas: canvas!, width: size, height: size, alpha: true, antialias: true });
         const extent = guide ? 1.88 : 1.75;
         camera = new Camera(renderer.gl, { left: -extent, right: extent, top: extent, bottom: -extent });

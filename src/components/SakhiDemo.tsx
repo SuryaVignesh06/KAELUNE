@@ -1,10 +1,13 @@
 import { Check, Copy } from 'lucide-react';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { SAKHI_SCENARIOS, SAKHI_STEPS, type ExecutionStageId } from '../data/sakhi';
 import { StatusBadge } from './StatusBadge';
 
 export function SakhiDemo() {
-  const [scenarioIdx, setScenarioIdx] = useState(0);
+  const [params] = useSearchParams();
+  const chosen = Math.max(0, SAKHI_SCENARIOS.findIndex(s => s.id === params.get('example')));
+  const [scenarioIdx, setScenarioIdx] = useState(chosen);
   const [stepIdx, setStepIdx] = useState(0);
   const [approvedIds, setApprovedIds] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
@@ -22,6 +25,8 @@ export function SakhiDemo() {
     setStepIdx(0);
     setCopied(false);
   };
+
+  useEffect(() => { selectScenario(chosen); }, [chosen]);
 
   const handleRovingKey = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -162,12 +167,12 @@ export function SakhiDemo() {
     <div>
       <div className="demo-header">
         <div style={{ maxWidth: '620px' }}>
-          <h2 className="t-h2">Try an ordinary task</h2>
+          <h2 className="t-h2">Try a sample task</h2>
           <p className="t-lead" style={{ marginTop: '14px' }}>
             Pick a scenario and follow it from your words to a result you can check.
           </p>
         </div>
-        <StatusBadge tone="preview" label="Preview with example scenarios. Not a live model." />
+        <StatusBadge tone="preview" label="Example data · No live AI connection" />
       </div>
 
       <div className="demo-tabs" role="tablist" aria-label="Task scenarios">
@@ -264,4 +269,3 @@ export function SakhiDemo() {
     </div>
   );
 }
-

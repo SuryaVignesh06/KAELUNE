@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import '@fontsource-variable/geist';
+import '@fontsource-variable/caveat';
 import '@fontsource-variable/geist-mono';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles/tokens.css';

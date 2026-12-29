@@ -65,16 +65,21 @@ export function ContactPage() {
         <div className="hero-content">
           <h1 className="t-h1-page">Talk to us</h1>
           <p className="t-lead hero-sub">
-            For partnerships, press or questions, send a message. For Sakhi,{' '}
-            <Link to="/contact/access" style={{ color: '#F8F8F6', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-              request early access
-            </Link>{' '}
-            instead.
+            For questions about Sakhi, start with our{' '}
+            <Link to="/support" style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              help page
+            </Link>.
           </p>
         </div>
       </Section>
 
       <Section surface="light" padding="default">
+        {!SITE_CONFIG.formEndpoint ? (
+          <p className="t-lead">
+            The contact form is currently unavailable.
+            {SITE_CONFIG.contactEmail && <a className="text-link" href={`mailto:${SITE_CONFIG.contactEmail}`}> Email {SITE_CONFIG.contactEmail}</a>}
+          </p>
+        ) : (
         <form onSubmit={handleSubmit} className="form-stack" noValidate>
           <div className="hp-field" aria-hidden="true">
             <label htmlFor={hpId}>Website</label>
@@ -155,6 +160,7 @@ export function ContactPage() {
             </p>
           )}
         </form>
+        )}
       </Section>
     </>
   );
