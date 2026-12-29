@@ -1,30 +1,30 @@
+import { Team } from '../components/Team';
 import { Button } from '../components/Button';
 import { Section } from '../components/Section';
 import {
   BRAND_PRINCIPLES,
   CAREER_OPENINGS,
   COMPANY_MILESTONES,
-  TEAM_MEMBERS,
 } from '../data/company';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function AboutPage() {
   useDocumentMeta(
-    'About KAELUNE — Building a future that feels more human',
-    'KAELUNE is an AI product company building intelligent software that simplifies everyday human experiences, starting with Sakhi.'
+    'About KAELUNE — An AI company based in India',
+    'KAELUNE is an AI company based in India. Explore CA CRM for chartered accountants and Sakhi, a desktop assistant for everyday tasks.'
   );
 
   return (
     <>
       <Section surface="light" padding="manifesto">
         <div className="container-narrow" style={{ paddingTop: '56px' }}>
-          <h1 className="t-h1-page">Building a future that feels more human.</h1>
+          <h1 className="t-h1-page">KAELUNE is an AI company based in India.</h1>
           <p className="t-lead" style={{ marginTop: '24px' }}>
-            KAELUNE was created around a simple belief: technology should empower people.
+            We start with a problem someone faces in an ordinary working day. Can an accountant see what’s holding up a return? Can a colleague pick up the next task after a meeting?
           </p>
           <p className="t-body" style={{ marginTop: '18px' }}>
-            We bring together design, engineering, creativity and curiosity to transform ambitious
-            ideas into intelligent products that make a meaningful difference in everyday life.
+            We’re building CA CRM to help chartered accountants manage client work, from the first document request to the final payment.
+            Sakhi is our desktop AI companion for planning a day, summarising notes and drafting replies.
           </p>
         </div>
       </Section>
@@ -34,31 +34,26 @@ export function AboutPage() {
           <div className="simple-row">
             <h2 className="t-h3" style={{ fontSize: '21px' }}>Our story</h2>
             <p className="t-body">
-              KAELUNE develops its own AI-powered products—starting with Sakhi—rather than operating
-              as an IT services agency or outsourcing vendor. We focus on making advanced
-              intelligence genuinely useful in ordinary routines.
+              A client sends documents over several days. A colleague takes a call and promises to follow up. We’re building CA CRM to keep a record of those handovers so the next person can see what’s left to do.
             </p>
           </div>
           <div id="mission" className="simple-row">
             <h2 className="t-h3" style={{ fontSize: '21px' }}>Mission</h2>
             <p className="t-body">
-              To transform the possibilities of artificial intelligence into practical, accessible
-              and meaningful products that improve the way people live, work and interact with
-              technology.
+              We want people to spend less time piecing together information. We judge each tool by what someone can do with it, from finding a missing file to preparing a reply they’re happy to send.
             </p>
           </div>
           <div className="simple-row">
             <h2 className="t-h3" style={{ fontSize: '21px' }}>Vision</h2>
             <p className="t-body">
-              To create a future where intelligence becomes a natural extension of everyday life,
-              empowering people to achieve more while experiencing less complexity.
+              We want AI to help with routine work while people keep control over client messages, decisions and approvals.
             </p>
           </div>
         </div>
       </Section>
 
       <Section surface="alabaster" padding="default">
-        <h2 className="t-h2" style={{ marginBottom: '48px' }}>Built differently. Built with purpose.</h2>
+        <h2 className="t-h2" style={{ marginBottom: '48px' }}>How we make product decisions.</h2>
         <div className="principles-crosshair">
           {BRAND_PRINCIPLES.map((item) => (
             <div key={item.title} className="principle-cell">
@@ -70,7 +65,7 @@ export function AboutPage() {
       </Section>
 
       <Section surface="light" padding="compact">
-        <h2 className="t-h2" style={{ marginBottom: '36px' }}>Every step takes us further.</h2>
+        <h2 className="t-h2" style={{ marginBottom: '36px' }}>What you can try today.</h2>
         <div>
           {COMPANY_MILESTONES.map((m) => (
             <div key={m.title} className="milestone-row">
@@ -84,49 +79,16 @@ export function AboutPage() {
         </div>
       </Section>
 
-      {TEAM_MEMBERS.length > 0 && (
-        <Section id="people" surface="alabaster" padding="default">
-          <h2 className="t-h2" style={{ marginBottom: '16px' }}>Different minds. A shared vision.</h2>
-          <p className="t-lead" style={{ maxWidth: '600px', marginBottom: '48px' }}>
-            We are a team of thinkers, designers and engineers united by the belief that
-            intelligence can create better everyday experiences.
-          </p>
-          <div className="people-grid">
-            {TEAM_MEMBERS.map((member) => (
-              <div key={member.id}>
-                {member.photoUrl && (
-                  <img src={member.photoUrl} alt={member.name} className="portrait-img" />
-                )}
-                <h3 className="t-h3" style={{ fontSize: '20px', marginTop: '14px' }}>{member.name}</h3>
-                <p className="t-mono-meta" style={{ marginTop: '4px' }}>{member.role}</p>
-                <p className="t-body-sm" style={{ marginTop: '8px' }}>{member.bio}</p>
-                {member.linkedinUrl && (
-                  <a
-                    href={member.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-link"
-                    style={{ marginTop: '10px' }}
-                  >
-                    LinkedIn
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </Section>
-      )}
+      <Team/>
 
       <Section id="collaboration" surface="light" padding="compact" topRule>
         <div className="split-sticky">
           <div>
-            <h2 className="t-h2">The future is built together.</h2>
+            <h2 className="t-h2">Work with us.</h2>
           </div>
           <div>
             <p className="t-body" style={{ maxWidth: '580px' }}>
-              We are interested in connecting with curious minds, creative thinkers and ambitious
-              builders who share our passion for meaningful technology. Reach out for research
-              collaborations, partnerships, or future opportunities.
+              Tell us about a task that takes more time than it should and what would make it easier. Please leave out client names, financial records and private documents.
             </p>
             {CAREER_OPENINGS.length > 0 && (
               <div className="simple-row-list" style={{ marginTop: '28px' }}>

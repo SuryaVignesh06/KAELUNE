@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
+import { PracticeProvider } from './components/PracticeDesk';
+import { PracticePage } from './pages/PracticePage';
 import { Navbar } from './components/Navbar';
 import { AboutPage } from './pages/AboutPage';
 import { AccessPage } from './pages/AccessPage';
@@ -18,8 +20,10 @@ import { TechnologyPage } from './pages/TechnologyPage';
 
 function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
+  const movedWidget = pathname === '/' && /^#(widget-preview|sakhi-[012])$/.test(hash);
 
   useEffect(() => {
+    if (movedWidget) return;
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -28,14 +32,14 @@ function ScrollToTop() {
       }
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname, hash, key]);
+  }, [pathname, hash, key, movedWidget]);
 
-  return null;
+  return movedWidget ? <Navigate to={'/products/sakhi' + hash} replace /> : null;
 }
 
 export function App() {
   return (
-    <>
+    <PracticeProvider>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -46,6 +50,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/ca-crm" element={<PracticePage />} />
           <Route path="/products/sakhi" element={<SakhiPage />} />
           <Route path="/innovation" element={<Navigate to="/innovation/technology" replace />} />
           <Route path="/innovation/technology" element={<TechnologyPage />} />
@@ -54,7 +59,7 @@ export function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/about/story" element={<Navigate to="/about#story" replace />} />
           <Route path="/about/mission" element={<Navigate to="/about#mission" replace />} />
-          <Route path="/about/people" element={<Navigate to="/about" replace />} />
+          <Route path="/about/people" element={<Navigate to="/about#team" replace />} />
           <Route path="/about/careers" element={<Navigate to="/about#collaboration" replace />} />
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/insights/:slug" element={<ArticleDetailPage />} />
@@ -69,6 +74,6 @@ export function App() {
       </main>
 
       <Footer />
-    </>
+    </PracticeProvider>
   );
 }

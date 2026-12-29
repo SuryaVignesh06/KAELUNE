@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '../components/Button';
+import { SITE_CONFIG } from '../config/site';
 import { EarlyAccessForm } from '../components/EarlyAccessForm';
 import { Section } from '../components/Section';
 import { INSIGHT_ARTICLES, getReadTime } from '../data/insights';
@@ -86,9 +87,9 @@ export function ArticleDetailPage() {
         )}
       </Section>
 
-      <Section surface="dark" padding="default">
+      {SITE_CONFIG.formEndpoint && <Section surface="dark" padding="default">
         <EarlyAccessForm variant="inline" />
-      </Section>
+      </Section>}
     </>
   );
 }

@@ -14,10 +14,9 @@ export function ResponsibleAIPage() {
       <Section surface="dark" padding="none" className="hero-band">
         <HeroGrid offset={102} />
         <div className="hero-content">
-          <h1 className="t-h1-page">Progress built on trust.</h1>
+          <h1 className="t-h1-page">You make the decision.</h1>
           <p className="t-lead hero-sub">
-            The future of intelligence should be shaped with responsibility. We believe meaningful
-            innovation must consider the people who use it and the impact it creates.
+            We’re designing our tools so that you can check a draft, question a suggestion and decide what happens next. Here’s what that means in the previews.
           </p>
         </div>
       </Section>

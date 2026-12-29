@@ -1,161 +1,54 @@
-import { ArrowUpRight, Check, FileText, Send, Sun, Sunset } from 'lucide-react';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SAKHI_SCENARIOS } from '../data/sakhi';
+import { Emblem } from './BrandMark';
+import { ProductIntro } from './ProductIntro';
+import { AccordionRow } from './AccordionRow';
+import { PracticeDesk } from './PracticeDesk';
 import { Reveal } from './Reveal';
-import { Robot } from './Robot';
+import { practiceFaq } from '../data/practice';
 
-const questions = ['Who’s sending the copy?', 'Was it Friday?', 'Which draft?', 'Who’s on support?', 'Did we agree on that?', 'Where are my notes?', 'What do I tell the team?'];
-
-export function MeetingScene() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const panel = ref.current!;
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const rect = panel.getBoundingClientRect();
-      const enter = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight * .85)));
-      const exit = Math.max(0, Math.min(1, -rect.top / (rect.height * .7)));
-      panel.style.setProperty('--enter', String(enter));
-      panel.style.setProperty('--exit', String(exit));
-    };
-    const update = () => { if (!frame) frame = requestAnimationFrame(measure); };
-    measure();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
+export function PracticePreview({ standalone = false }: { standalone?: boolean }) {
   return (
-    <div className="meeting-scene" ref={ref}>
-      <div className="meeting-board">
-        <Robot scene={0} />
-        <div className="meeting-guide">
-          <p>One meeting.<br />Seven questions.</p>
-          <div className="questions-cloud">
-            {questions.map((q,i) => (
-              <span key={q} style={{'--i': i, '--drift': i%2 ? -1 : 1} as CSSProperties}>{q}</span>
-            ))}
-          </div>
-          <p>What goes in<br />the follow-up?</p>
-        </div>
-      </div>
-    </div>
+    <section className={'practice-section' + (standalone ? ' standalone' : '')} id="ca-crm">
+      <ProductIntro product="ca-crm" standalone={standalone}/>
+      <PracticeDesk/>
+    </section>
   );
 }
 
-const features = [
-  {
-    title: 'Plan a busy morning', color: 'sky',
-    copy: 'Decide which replies can wait, group errands into one trip and leave room to focus.',
-    points: ['Two urgent replies', 'One block of quiet time', 'A single errand route'],
-  },
-  {
-    title: 'Make sense of meeting notes', color: 'lime',
-    copy: 'See what the team agreed on, what still needs an answer and who owns the next step.',
-    points: ['Decisions in plain language', 'Open questions kept visible', 'Missing owners flagged'],
-  },
-  {
-    title: 'Learn in short sessions', color: 'coral',
-    copy: 'Fit a new subject into four evenings. Each session ends with a question you can answer in your own words.',
-    points: ['45 minutes per evening', 'A practical example each day', 'A quick check for understanding'],
-  },
-  {
-    title: 'Draft a difficult reply', color: 'sage',
-    copy: 'Decline extra work while keeping the relationship warm. Start with a draft you can edit before you share it.',
-    points: ['State the decision early', 'Keep the tone respectful', 'Review before sharing'],
-  },
+export function SakhiLaunch() {
+  return (
+    <section className="sakhi-launch" id="sakhi" aria-labelledby="sakhi-title">
+      <div className="launch-portrait" aria-hidden="true" />
+      <h2 id="sakhi-title">
+        <span>Meet<br/> Sakhi.</span>
+        <span className="launch-symbol" aria-hidden="true">(<Emblem/>)</span>
+        <span>Launching<br/> soon.</span>
+      </h2>
+      <div className="launch-caption">
+        <p>A desktop AI companion to plan your day, summarise notes and draft replies for you to review.</p>
+        <Link to="/products/sakhi">Explore Sakhi <ArrowUpRight size={18}/></Link>
+      </div>
+    </section>
+  );
+}
+
+const generalFaq = [
+  {q: 'What does KAELUNE do?', a: 'We’re an AI company based in India. We build tools for everyday problems, from finding the missing documents in a client file to turning meeting notes into a follow-up you can review.'},
+  {q: 'What can I try in CA CRM?', a: 'Choose a sample client, track documents, draft reminders, reassign work, approve a task and follow a sample invoice through payment. The examples cover GST, TDS, income tax, audits, bookkeeping and MCA filings.'},
+  {q: 'Can I install Sakhi on my desktop?', a: 'The desktop widget is launching soon. On the Sakhi page, you can try the task list, meeting notes and draft view in your browser.'},
+  {q: 'Are the products available yet?', a: 'Both are in development. You can try the interactive previews now without an account. Pricing and launch dates haven’t been announced.'},
+  {q: 'Do the demos use my personal data?', a: 'Both use examples. Sakhi shows prepared responses and never connects to your inbox. CA CRM uses fictional clients and keeps changes in memory until you reset or reload the demo.'},
+  {q: 'Is a live AI model running in these previews?', a: 'No. These examples use prepared text and simple rules. You can explore the proposed workflows without sharing client files, connecting a bank or granting access to your desktop.'},
+  practiceFaq[1],
 ];
 
-function Example({ index }: { index: number }) {
-  if (index === 0) return (
-    <div className="sample schedule">
-      <h4>Your morning <Sun /></h4>
-      {['Reply to two messages', 'Confirm appointment', 'Focus time', 'Pick up parcel'].map((name,i) =>
-        <div key={name}><time>{['09:10','09:30','10:00','11:45'][i]}</time><span>{name}</span></div>
-      )}
-    </div>
-  );
-  if (index === 1) return (
-    <div className="sample brief">
-      <h4>Team brief <FileText /></h4>
-      <div><b>Decided</b> Start with onboarding</div>
-      <div><b>Open</b> Support handoff date</div>
-      <div><b>Next</b> Assign a reviewer</div>
-    </div>
-  );
-  if (index === 2) return (
-    <div className="sample lessons">
-      <h4>Four evenings <Sunset /></h4>
-      {['Income statements','Balance sheets','Cash flow','Putting it together'].map((item,i) =>
-        <div key={item}><span>0{i+1}</span>{item}<Check size={15} /></div>
-      )}
-    </div>
-  );
+export function Questions({practice = false}: {practice?:boolean}) {
   return (
-    <div className="sample letter">
-      <h4>Draft reply <Send /></h4>
-      <p>Thanks for thinking of me. I can’t take on the extra work right now, but I’d be happy to revisit it once this milestone wraps up.</p>
-      <small>Draft · Unsent</small>
-    </div>
-  );
-}
-
-export function CompanyLinks() {
-  return (
-    <div className="company-links">
-      <div><p className="hand">Inside KAELUNE</p><h2>How we build.</h2></div>
-      {[
-        ['/about', 'Our story', 'Why we started with everyday tasks.', 'blue'],
-        ['/innovation/responsible-ai', 'Your control', 'Where we plan to ask for approval.', 'lime'],
-        ['/innovation/technology', 'Technology', 'How we break a request into steps.', 'coral'],
-      ].map(([to, title, text, color], i) => (
-        <Reveal key={to} delay={i * 100}>
-          <Link to={to} style={{background: `var(--${color})`}}>
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-              {i === 0 && Array.from({length: 12},(_,n) => <ellipse key={n} cx="50" cy="27" rx="8" ry="26" transform={`rotate(${n*30} 50 50)`}/>)}
-              {i === 1 && [0,90,180,270].map(n => <path key={n} transform={`rotate(${n} 50 50)`} d="M5 5H41L31 15 47 31 31 47 15 31 5 41Z"/>)}
-              {i === 2 && <path d="M2 2H17A33 33 0 0 0 83 2H98V98H83A33 33 0 0 0 17 98H2Z" />}
-            </svg>
-          </Link>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-export function FeatureStack() {
-  return (
-    <section className="features" id="features">
-      <Reveal>
-        <p className="hand">Explore the preview</p>
-        <h2>Four tasks to try<br />with Sakhi.</h2>
-      </Reveal>
-      <div className="deck">
-        {features.map((item,i) => (
-          <article key={item.title} className="feature-sheet"
-            style={{'--i':i,'--card':`var(--${item.color})`} as CSSProperties}>
-            <div className="sheet-copy">
-              <span className="hand">{i+1}/4</span>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-              <ul>{item.points.map(p => <li key={p}>{p}</li>)}</ul>
-              <Link to={`/products/sakhi?example=${SAKHI_SCENARIOS[i].id}#demo`}>
-                Try this example <ArrowUpRight size={17} />
-              </Link>
-            </div>
-            <div className="sheet-art">
-              <Reveal><Example index={i} /></Reveal>
-            </div>
-          </article>
-        ))}
-      </div>
+    <section id="faq" className="garden-faq" data-surface="light">
+      <Reveal><h2>{practice ? 'About CA CRM' : 'A few questions'}</h2></Reveal>
+      {(practice ? practiceFaq : generalFaq).map(({q,a})=>
+        <AccordionRow title={q} key={q}><p>{a}</p></AccordionRow>)}
     </section>
   );
 }

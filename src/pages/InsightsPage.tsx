@@ -15,10 +15,9 @@ export function InsightsPage() {
       <Section surface="dark" padding="none" className="hero-band">
         <HeroGrid offset={68} />
         <div className="hero-content">
-          <h1 className="t-h1-page">Ideas, progress and perspectives.</h1>
+          <h1 className="t-h1-page">Insights from KAELUNE.</h1>
           <p className="t-lead hero-sub">
-            Explore what we are building, what we are learning and how we see the evolving
-            relationship between artificial intelligence and everyday life.
+            Notes on building AI tools for everyday work, from first drafts to final decisions.
           </p>
         </div>
       </Section>

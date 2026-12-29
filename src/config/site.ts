@@ -5,7 +5,7 @@
  */
 export const SITE_CONFIG = {
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim() ?? '',
-  contactEmail: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() ?? '',
+  contactEmail: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || 'example@gmail.com',
   legalName: (import.meta.env.VITE_LEGAL_NAME as string | undefined)?.trim() ?? '',
   registeredAddress: (import.meta.env.VITE_REGISTERED_ADDRESS as string | undefined)?.trim() ?? '',
   governingLaw: (import.meta.env.VITE_GOVERNING_LAW as string | undefined)?.trim() ?? '',

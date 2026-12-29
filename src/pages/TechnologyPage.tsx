@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 export function TechnologyPage() {
   useDocumentMeta(
     'Our Technology — KAELUNE',
-    'Engineering the possibilities of tomorrow: verified technical capabilities powering KAELUNE products.'
+    'What we are exploring in AI and what you can try in our browser previews.'
   );
 
   return (
@@ -14,11 +14,9 @@ export function TechnologyPage() {
       <Section surface="dark" padding="none" className="hero-band">
         <HeroGrid offset={34} />
         <div className="hero-content">
-          <h1 className="t-h1-page">Engineering the possibilities of tomorrow.</h1>
+          <h1 className="t-h1-page">How the previews work.</h1>
           <p className="t-lead hero-sub">
-            We explore the intersection of artificial intelligence, thoughtful engineering and
-            human-centered design to create technology that is powerful in capability and simple in
-            experience.
+            CA CRM uses rules to update tasks and calculate balances. Sakhi shows prepared examples. Neither preview sends your work to a live AI model.
           </p>
         </div>
       </Section>
@@ -30,15 +28,15 @@ export function TechnologyPage() {
               <h2 className="t-h3" style={{ fontSize: '22px' }}>{cap.title}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <p className="t-body-sm">
-                  <strong className="t-primary" style={{ fontWeight: 500 }}>What it means:</strong>{' '}
+                  <strong className="t-primary" style={{ fontWeight: 500 }}>Idea ·</strong>{' '}
                   {cap.meaning}
                 </p>
                 <p className="t-body-sm">
-                  <strong className="t-primary" style={{ fontWeight: 500 }}>Why it matters:</strong>{' '}
+                  <strong className="t-primary" style={{ fontWeight: 500 }}>Purpose ·</strong>{' '}
                   {cap.matters}
                 </p>
                 <p className="t-body-sm">
-                  <strong className="t-primary" style={{ fontWeight: 500 }}>How it contributes:</strong>{' '}
+                  <strong className="t-primary" style={{ fontWeight: 500 }}>Preview ·</strong>{' '}
                   {cap.contribution}
                 </p>
               </div>

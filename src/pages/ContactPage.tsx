@@ -65,7 +65,7 @@ export function ContactPage() {
         <div className="hero-content">
           <h1 className="t-h1-page">Talk to us</h1>
           <p className="t-lead hero-sub">
-            For questions about Sakhi, start with our{' '}
+            For questions about Sakhi or CA CRM, start with our{' '}
             <Link to="/support" style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               help page
             </Link>.
@@ -76,7 +76,7 @@ export function ContactPage() {
       <Section surface="light" padding="default">
         {!SITE_CONFIG.formEndpoint ? (
           <p className="t-lead">
-            The contact form is currently unavailable.
+            Tell us how your team manages client requests, reviews or billing.
             {SITE_CONFIG.contactEmail && <a className="text-link" href={`mailto:${SITE_CONFIG.contactEmail}`}> Email {SITE_CONFIG.contactEmail}</a>}
           </p>
         ) : (

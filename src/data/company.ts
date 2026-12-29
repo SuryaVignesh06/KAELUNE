@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from '../config/site';
+
 
 export interface ProductEntry {
   slug: string;
@@ -19,18 +19,27 @@ export interface ProductEntry {
  */
 export const PRODUCTS: ProductEntry[] = [
   {
+    slug: 'ca-crm',
+    name: 'CA CRM',
+    tagline: 'A shared workspace for chartered accountants.',
+    description: 'Track missing documents, assign each client task to a teammate and follow fees from approval through payment.',
+    benefit: 'Try a sample engagement from document collection to payment.',
+    availability: 'Launching soon · Interactive preview',
+    availabilityTone: 'preview',
+    href: '/products/ca-crm',
+    ctaLabel: 'Explore CA CRM',
+    featured: true,
+  },
+  {
     slug: 'sakhi',
     name: 'Sakhi',
-    tagline: 'An AI assistant for notes, plans and drafts.',
-    description:
-      'Sakhi is designed to organize meeting notes, suggest a plan for the day and draft messages for you to review.',
-    benefit:
-      'Try the interactive preview with sample tasks. No account is required.',
-    availability: SITE_CONFIG.formEndpoint ? 'In development · Early access open' : 'In development',
+    tagline: 'A dynamic desktop widget for work and everyday tasks.',
+    description: 'Keep your tasks, meeting notes and draft replies in a small widget that you can tuck away while you work.',
+    benefit: 'Try the widget with sample tasks. No account is required.',
+    availability: 'Launching soon · Desktop widget',
     availabilityTone: 'preview',
     href: '/products/sakhi',
     ctaLabel: 'Explore Sakhi',
-    featured: true,
   },
 ];
 
@@ -87,62 +96,15 @@ export interface MilestoneEntry {
  * until enough dated milestones exist for a standalone timeline band.
  */
 export const COMPANY_MILESTONES: MilestoneEntry[] = [
-  {
-    phase: 'Foundation',
-    title: 'Established as an independent AI product company',
-    detail: 'Structured around building original intelligent software rather than client services or outsourcing.',
-  },
-  {
-    phase: 'Sakhi',
-    title: 'Flagship product architecture and preview workflows',
-    detail: 'Defined an intent-to-outcome workflow centered on readable steps, explicit boundaries, and user approval.',
-  },
-  {
-    phase: 'Open Access',
-    title: 'Early access interest open',
-    detail: SITE_CONFIG.platform
-      ? `Preparing initial cohorts, planned for ${SITE_CONFIG.platform} first.`
-      : 'Preparing initial cohorts ahead of wider public availability.',
-  },
+  { phase: 'CA CRM', title: 'A fictional CA practice', detail: 'Choose from six sample clients, change task owners and review a sample invoice.' },
+  { phase: 'Sakhi', title: 'A working widget preview', detail: 'Try a checklist, open a meeting summary and review a prepared reply.' },
+  { phase: 'Launch', title: 'Both products are in development', detail: 'The previews run in your browser. We’ll share availability and pricing when they’re confirmed.' },
 ];
 
 export const TECH_CAPABILITIES = [
-  {
-    title: 'Generative artificial intelligence',
-    meaning: 'Systems capable of turning unstructured notes and plain intent into concise drafts, briefs, and structured plans.',
-    matters: 'Reduces blank-page friction and repetitive formatting across ordinary work.',
-    contribution: 'Powers Sakhi’s ability to move from rough words to review-ready written artifacts.',
-  },
-  {
-    title: 'Agentic systems',
-    meaning: 'Software designed to decompose a goal into ordered, inspectable steps rather than stopping at a single chat reply.',
-    matters: 'Moves assistance closer to completed tasks while keeping the user in command.',
-    contribution: 'Shapes Sakhi’s four-step workflow: understand, plan, work, and pause for approval.',
-  },
-  {
-    title: 'Context-aware intelligence',
-    meaning: 'Retaining goals, time constraints, and tone boundaries inside an active task without constant restatement.',
-    matters: 'Makes outputs relevant to your actual situation instead of generic templates.',
-    contribution: 'Allows Sakhi to preserve constraints while giving users controls to view or clear context.',
-  },
-  {
-    title: 'Natural language interfaces',
-    meaning: 'Communicating directly in everyday words instead of learning rigid commands or syntax.',
-    matters: 'Lowers the barrier to entry so practical intelligence feels approachable.',
-    contribution: 'Lets people start inside Sakhi using messy notes, half-formed goals, and plain speech.',
-  },
-  {
-    title: 'Intelligent workflow automation',
-    meaning: 'Grouping related actions—sorting priorities, structuring notes, preparing drafts—into cohesive sequences.',
-    matters: 'Saves attention lost copying, sorting, and joining details across disconnected apps.',
-    contribution: 'Organizes everyday routines into calm, approval-ready sequences rather than opaque background runs.',
-  },
-  {
-    title: 'Human-computer interaction',
-    meaning: 'Designing interfaces that show uncertainty openly, reduce clutter, and preserve calm human oversight.',
-    matters: 'Capability without clarity creates fatigue and mistrust.',
-    contribution: 'Governs how Sakhi displays assumptions, flags open questions, and pauses before external actions.',
-  },
+  { title: 'Drafting with AI', meaning: 'We’re exploring how AI could turn notes into a first draft.', matters: 'The person who attended the meeting can review the wording and correct mistakes.', contribution: 'Sakhi uses prepared text to show how that review could work.' },
+  { title: 'Document checklists', meaning: 'Each type of work has a sample list of documents.', matters: 'A reminder can leave out the files a client has already shared.', contribution: 'Select a document in CA CRM and the reminder updates immediately.' },
+  { title: 'Task history', meaning: 'A client task can move forward or back through review and billing.', matters: 'If a payment is recorded by mistake, the team needs a way to correct it.', contribution: 'Undo a sample payment and watch the unpaid total change.' },
 ];
 
 export const REAL_LIFE_CATEGORIES = [
@@ -177,63 +139,15 @@ export const REAL_LIFE_CATEGORIES = [
 ];
 
 export const BRAND_PRINCIPLES = [
-  {
-    title: 'Human-first intelligence',
-    body: 'We design technology around people, not people around technology.',
-  },
-  {
-    title: 'Meaningful innovation',
-    body: 'We focus on solving problems that genuinely matter rather than building technology simply because it is possible.',
-  },
-  {
-    title: 'Simplicity by design',
-    body: 'We work to make sophisticated technology feel intuitive, accessible and effortless.',
-  },
-  {
-    title: 'Responsible development',
-    body: 'We believe the advancement of artificial intelligence should be guided by thoughtful decisions, transparency and respect for users.',
-  },
+  { title: 'Start with a task', body: 'Our first examples cover client documents, audit reviews, meeting notes and unpaid invoices.' },
+  { title: 'Show the source', body: 'A person reviewing a reminder should be able to trace each request back to the document checklist.' },
+  { title: 'Make room for review', body: 'A draft stays on screen until you choose to copy it. The previews never send it to a client.' },
+  { title: 'Explain the limits', body: 'We use fictional records and prepared examples so you can try the workflow without sharing sensitive information.' },
 ];
 
 export const RESPONSIBLE_COMMITMENTS = [
-  {
-    title: 'User privacy',
-    summary: 'Collecting only the information a task genuinely needs, without hoarding ambient detail.',
-    to: '/legal/privacy',
-  },
-  {
-    title: 'Data protection',
-    summary: 'Handling form submissions and product inputs carefully; publishing full technical data documentation before general availability.',
-    to: '/legal/privacy',
-  },
-  {
-    title: 'Responsible AI development',
-    summary: 'Evaluating features against real human utility and restraint before expanding automation.',
-    to: '/innovation/responsible-ai',
-  },
-  {
-    title: 'User transparency',
-    summary: 'Distinguishing preview demonstrations from live capabilities in plain, unambiguous language.',
-    to: '/innovation/responsible-ai',
-  },
-  {
-    title: 'Human control',
-    summary: 'External actions and consequential sends are designed to pause for explicit user approval.',
-    to: '/innovation/responsible-ai',
-  },
-  {
-    title: 'Product limitations',
-    summary: 'Missing facts, open questions, and unverified assumptions remain visibly marked instead of smoothed over.',
-    to: '/innovation/technology',
-  },
-  {
-    title: 'Safety practices',
-    summary: 'Security certifications and independent audit claims will be listed only after formal completion.',
-    to: '/innovation/responsible-ai',
-  },
-  {
-    title: 'Accountability',
-    summary: 'Clear legal policies, plain contact pathways, and honest updates as products mature.',
-    to: '/legal/terms',
-  },
+  { title: 'Sample data', summary: 'Use fictional details only. The previews are for exploring the products and are unsuitable for storing client information.' },
+  { title: 'Human review', summary: 'Check every name, amount and date before relying on a draft. You decide whether to use it.' },
+  { title: 'What stays local', summary: 'CRM edits are held in memory in the browser tab. Reset the demo or reload the page to clear them.' },
+  { title: 'What the examples can do', summary: 'You can mark a sample invoice paid, but no money moves. These examples cannot submit filings or access bank accounts.' },
 ];

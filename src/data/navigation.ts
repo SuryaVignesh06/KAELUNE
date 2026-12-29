@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../config/site';
-import { LABS_PROJECTS, PRODUCTS, TEAM_MEMBERS } from './company';
+import { LABS_PROJECTS, PRODUCTS } from './company';
 
 export interface NavDropdownItem {
   label: string;
@@ -62,15 +62,7 @@ export function getPrimaryNav(): NavItem[] {
       description: 'Our purpose and long-term direction.',
       to: '/about#mission',
     },
-    ...(TEAM_MEMBERS.length > 0
-      ? [
-          {
-            label: 'Our People',
-            description: 'Meet the people building KAELUNE.',
-            to: '/about#people',
-          },
-        ]
-      : []),
+    { label: 'Our team', description: 'The people behind the products.', to: '/about#team' },
   ];
 
   return [
@@ -95,21 +87,13 @@ export function getFooterColumns(): FooterColumn[] {
   if (SITE_CONFIG.githubUrl) {
     connectLinks.push({ label: 'GitHub', to: SITE_CONFIG.githubUrl, external: true });
   }
-  if (SITE_CONFIG.contactEmail) {
-    connectLinks.push({
-      label: SITE_CONFIG.contactEmail,
-      to: `mailto:${SITE_CONFIG.contactEmail}`,
-      external: true,
-    });
-  }
-
-
   return [
     {
       title: 'Products',
       links: [
-        { label: 'Sakhi', to: '/products/sakhi' },
-        { label: 'All Products', to: '/products' },
+        ...PRODUCTS.map(product => ({label: product.name, to: product.href})),
+        { label: 'All products', to: '/products' },
+        { label: 'Help & support', to: '/support' },
         ...(SITE_CONFIG.formEndpoint ? [{ label: 'Early Access', to: '/contact/access' }] : []),
       ],
     },
@@ -117,34 +101,21 @@ export function getFooterColumns(): FooterColumn[] {
       title: 'Company',
       links: [
         { label: 'About KAELUNE', to: '/about' },
-        ...(TEAM_MEMBERS.length > 0 ? [{ label: 'Our People', to: '/about#people' }] : []),
+        { label: 'Our team', to: '/#team' },
         { label: 'Collaboration', to: '/about#collaboration' },
         { label: 'Contact', to: '/contact' },
         ...connectLinks,
       ],
     },
     {
-      title: 'Innovation',
-      links: [
-        { label: 'Technology', to: '/innovation/technology' },
-        ...(LABS_PROJECTS.length > 0 ? [{ label: 'KAELUNE Labs', to: '/innovation/labs' }] : []),
-        { label: 'Responsible AI', to: '/innovation/responsible-ai' },
-      ],
-    },
-    {
       title: 'Resources',
       links: [
+        { label: 'Technology', to: '/innovation/technology' },
+        { label: 'Responsible AI', to: '/innovation/responsible-ai' },
         { label: 'Insights', to: '/insights' },
-        { label: 'Help & Support', to: '/support' },
+        { label: 'Privacy policy', to: '/legal/privacy' },
+        { label: 'Terms of service', to: '/legal/terms' },
       ],
     },
-    {
-      title: 'Legal',
-      links: [
-        { label: 'Privacy Policy', to: '/legal/privacy' },
-        { label: 'Terms of Service', to: '/legal/terms' },
-      ],
-    },
-    // Contact and any configured social profiles are grouped under Company.
   ];
 }

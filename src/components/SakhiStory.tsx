@@ -11,7 +11,7 @@ const scenes = [
 
 const draft = 'Hi team, we’re launching on Friday. Maya will send the final copy by Wednesday. Who can cover support on launch day?';
 
-export function SakhiStory() {
+export function SakhiStory({standalone=false}:{standalone?:boolean}) {
   const stage = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -52,11 +52,11 @@ export function SakhiStory() {
   const control = last ? 'Replay walkthrough' : playing ? 'Pause walkthrough' : 'Play walkthrough';
 
   return (
-    <section id="sakhi" data-surface="dark" className="band story">
+    <section id="meeting-story" data-surface="dark" className="band story">
       <div className="story-layout" id="experience">
         <div className="story-intro">
-          <p className="chapter">Sakhi / Product preview</p>
-          <h2>Meet Sakhi<span>.</span></h2>
+          <p className="chapter">Sakhi in action</p>
+          <h2>From notes to a draft.</h2>
           <p>See how a few meeting notes become a message your team can use.</p>
         </div>
         <div className="story-steps" aria-label="Walkthrough steps">
@@ -68,7 +68,7 @@ export function SakhiStory() {
               <span className="step-caption" aria-hidden={scene !== i}><span>{item.body}</span></span>
             </button>
           ))}
-          <Link to="/products/sakhi#demo" className="text-link">Try more examples <ArrowUpRight size={17} /></Link>
+          <Link to="/products/sakhi#demo" className="text-link">{standalone ? 'Try more tasks' : 'Open the Sakhi preview'} <ArrowUpRight size={17} /></Link>
         </div>
         <div className="story-stage" data-running={running || last} ref={stage} data-scene={scene}>
           <div className="story-frame" data-visible={visible} id="example-scene" aria-live={playing ? 'off' : 'polite'}>

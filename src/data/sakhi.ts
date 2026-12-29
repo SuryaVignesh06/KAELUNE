@@ -231,12 +231,12 @@ export const RESPONSIBLE_AI_COMMITMENTS = [
 export function getSakhiFaqs() {
   const platformAnswer = SITE_CONFIG.platform
     ? `We haven't announced pricing yet. Sakhi is coming to ${SITE_CONFIG.platform} first. Early access members will hear from us first.`
-    : "We haven't announced pricing or platforms. Early access members will hear from us first.";
+    : "Sakhi is designed for the desktop. Supported operating systems and pricing will be announced closer to launch.";
 
   return [
     {
       q: 'Can I use Sakhi today?',
-      a: 'Sakhi is in development. You can explore sample tasks here without creating an account.',
+      a: 'The desktop widget is launching soon. You can explore the browser preview here without creating an account.',
     },
     {
       q: 'Do I need to learn prompts?',
