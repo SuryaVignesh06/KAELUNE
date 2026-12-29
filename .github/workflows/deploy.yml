@@ -37,7 +37,14 @@ jobs:
 
       - name: Add SPA 404 fallback
         run: cp dist/index.html dist/404.html
-
+      - name: Create sitemap route entry points
+        run: |
+          while IFS= read -r path; do
+            case "$path" in ''|*[!a-z0-9/-]*) continue ;; esac
+            mkdir -p "dist/$path"
+            sed -e "s|href=\"https://kaelune.in/\"|href=\"https://kaelune.in/$path\"|" -e "s|content=\"https://kaelune.in/\"|content=\"https://kaelune.in/$path\"|" dist/index.html > "dist/$path/index.html"
+          done < <(sed -n 's|.*<loc>https://kaelune\.in/\([^<]*\)</loc>.*|\1|p' public/sitemap.xml)
+          test -f dist/products/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
