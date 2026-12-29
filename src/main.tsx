@@ -22,6 +22,7 @@ import './styles/site.css';
 import './styles/loopsii.css';
 import './styles/chapters.css';
 import './styles/products.css';
+import './styles/productWheel.css';
 import './styles/train.css';
 
 document.documentElement.style.setProperty(

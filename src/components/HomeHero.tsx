@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { MeadowView } from './MeadowView';
 import { SakhiMascot } from './SakhiMascot';
 
 export function HomeHero() {
@@ -27,12 +28,7 @@ export function HomeHero() {
 
   return (
     <section className="meadow meadow-clean" ref={hero}>
-      <img className="landscape" src={import.meta.env.BASE_URL + 'meadow.webp'} alt="" fetchPriority="high" />
-      <div className="flock" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <svg key={i} viewBox="0 0 40 18"><path d="M1 4Q15 3 20 13Q24 4 39 1Q26 6 21 17H19Q12 7 1 4Z" /></svg>
-        ))}
-      </div>
+      <MeadowView />
       <div className="meadow-copy">
         <div className="launch-line">KAELUNE · Built in India</div>
         <h1>We build AI for<br /><em>real-world problems.</em></h1>

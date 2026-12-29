@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { PRODUCTS } from '../data/company';
 import { useScene } from '../hooks/useScene';
 import { ProductArt } from './ProductCards';
-import '../styles/productWheel.css';
 
 const cards = [PRODUCTS[0], PRODUCTS[1], null, null];
 const last = cards.length - 1;
@@ -51,15 +50,15 @@ export function Roadmap() {
         {cards.map((product,i)=><article key={i} className="wheel-ticket" data-active={i===active}
           style={{'--index':i} as React.CSSProperties} aria-hidden={i!==active} onClick={()=>{ if (i!==active) select(i); }}>
           <div className="wheel-cover">
-            <strong>0{i+1}</strong>
             {product && <ProductArt sakhi={i===0}/>}
+            <strong>0{i+1}</strong>
             <span>{i===0?'Beta testing':i===1?'In development':'Up next'}</span>
           </div>
           <div className="wheel-info">
             {product ? <>
               <h3><Link tabIndex={i===active ? 0 : -1} to={product.href}>{product.name} <ArrowUpRight/></Link></h3>
               <p>{i===0?'Test the browser widget with sample tasks and replies.':'A workspace for chartered accountants in India.'}</p>
-              <small>Desktop launch target · {i===0?'Jan':'Feb'} 2027</small>
+              <small>{i===0?'Desktop launch target · Jan':'Launch target · Feb'} 2027</small>
             </> : <><h3>To be announced</h3><p>Product 0{i+1} · Details and timing to follow.</p></>}
           </div>
         </article>)}

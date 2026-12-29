@@ -25,7 +25,7 @@ function ScrollToTop() {
   useEffect(() => {
     if (movedWidget) return;
     if (hash) {
-      const target = document.getElementById(hash.slice(1));
+      const target = document.getElementById(pathname === '/' && hash === '#roadmap' ? 'products' : hash.slice(1));
       if (target) {
         target.scrollIntoView({ behavior: 'auto' });
         return;

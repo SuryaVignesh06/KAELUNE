@@ -43,6 +43,7 @@
   filter:drop-shadow(0 10px 20px #12283b12);
 }
 .wheel-ticket[data-active=true]{z-index:1;cursor:default}
+.wheel-ticket[data-active=false] a{pointer-events:none}
 .wheel-ticket:nth-of-type(3){--cover:#9cb79d}
 .wheel-ticket:nth-of-type(4){--cover:#ea916b}
 .wheel-cover,.wheel-info{border-radius:4cqw;overflow:hidden;position:relative}
@@ -52,22 +53,26 @@
 .wheel-cover>span{position:absolute;right:5%;bottom:8%;z-index:2;background:#fff;color:#14292d;padding:.14em .56em;font:660 5.3cqw/1.3 var(--hand);border-radius:99px}
 .wheel-cover .product-sketch{width:100%;height:100%;border-radius:0;isolation:auto}
 .wheel-cover .product-sketch:before,.wheel-cover .paper-tag{display:none}
-.wheel-cover .voice-widget,.wheel-cover .folder{animation:none;z-index:1;translate:10%}
+.wheel-cover .voice-widget,.wheel-cover .folder{animation:none;z-index:1;translate:26%}
 .wheel-info{background:#fff;padding:5.2cqw 7cqw;display:flex;flex-direction:column;justify-content:center;gap:2.4cqw}
-.wheel-info h3{font:560 7.55cqw/1.12 var(--font-sans);letter-spacing:-.055em}
+.wheel-info h3{font:560 7.55cqw/1.12 var(--font-sans);letter-spacing:-.055em;margin:0}
 .wheel-info a{display:flex;justify-content:space-between;align-items:center}
 .wheel-info a:hover{text-decoration:underline;text-underline-offset:4px}
 .wheel-info p{font-size:clamp(14px,4.35cqw,21px);line-height:1.27}
-.wheel-info small{display:block;border-top:1px solid #253c4329;padding-top:2.4cqw;color:#36515b;font-size:clamp(12px,3.75cqw,18px)}
+.wheel-info small{display:block;border-top:1px solid #253c4329;padding-top:2.4cqw;color:#36515b;font-size:clamp(12px,3.75cqw,18px);line-height:1.25}
 .wheel-controls {position:relative;z-index:2;display:flex;gap:3px;border-radius:50px;background:#ffffffd9;backdrop-filter:blur(12px);padding:4px;border:1px solid #14272e28;margin-top:14px}
 .wheel-controls button{width:clamp(39px,4vw,46px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font:500 14px var(--font-mono)}
 .wheel-controls button:hover{background:#ebefeb}
 .wheel-controls button[aria-pressed=true]{background:#172731;color:white}
 .wheel-controls button[aria-disabled=true]{opacity:.34;cursor:default}
 .wheel-controls svg{width:19px}
+/* Keep the pinned stage in place when a browser centres a focused control. */
+@media(min-height:616px) and (prefers-reduced-motion:no-preference){
+  .wheel-controls button{scroll-margin-top:72svh}
+}
 @media(max-width:950px){.product-wheel{--radius:98vw;--step-angle:29deg}}
 @media(max-width:740px){
-  .product-wheel{--ticket:min(76vw,50svh,350px);--radius:146vw;--step-angle:34deg}
+  .product-wheel{--ticket:min(76vw,50svh,350px);--radius:165vw;--step-angle:34deg}
   .wheel-title h2{font-size:clamp(28px,8vw,45px)}
   .wheel-stage{padding:75px 0 22px}
   .wheel-deck{height:max(305px,calc(var(--ticket)*1.18))}

@@ -4,7 +4,7 @@ compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-SITE_ORIGINS = "https://kaelune.com,https://www.kaelune.com,https://suryavignesh06.github.io"
+SITE_ORIGINS = "https://kaelune.in,https://www.kaelune.in,https://suryavignesh06.github.io"
 
 [[ratelimits]]
 name = "LIMIT"

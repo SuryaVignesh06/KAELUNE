@@ -7,7 +7,7 @@
 .pixel-arrival svg{width:100%;height:13vw;display:block;shape-rendering:crispEdges;background:linear-gradient(transparent 48%,#abc9fa)}
 .train-footer{background:#19292e;color:#101b21;letter-spacing:-.036em}
 .train-stage{width:100%;display:grid;grid-template-columns:1fr 44% 1fr;grid-template-rows:1fr auto auto 9%;aspect-ratio:16/9;position:relative;isolation:isolate;overflow:clip;container-type:inline-size}
-.train-stage canvas{position:absolute;top:0;width:100%;aspect-ratio:16/9;z-index:-1;image-rendering:pixelated;image-rendering:crisp-edges}
+.train-stage>canvas{position:absolute;top:0;width:100%;aspect-ratio:16/9;z-index:-1;image-rendering:pixelated;image-rendering:crisp-edges}
 .train-letter,.train-links{grid-column:2;grid-row:2;position:relative}
 .train-letter,.train-links>div{
  background:linear-gradient(135deg,#ffffffc4,#f5fbff80 59%,#ffffff99);

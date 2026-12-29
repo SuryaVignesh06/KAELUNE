@@ -55,10 +55,6 @@ body { color: var(--ink); }
   display: flex; align-items: center; flex-direction: column;
   background: #c5e6fb; padding-top: clamp(126px,9.6vw,180px); text-align:center;
 }
-.landscape {
-  position:absolute; z-index:-2; inset:0; width:100%; height:94%; object-fit:fill;
-  transform: translateY(calc(var(--progress,0) * 9%));
-}
 .meadow::before {
   content:''; position:absolute; z-index:-1; inset:0; pointer-events:none;
   background: linear-gradient(to bottom,#c7eaff44,transparent 68%,transparent 78%,var(--paper) 94%);
@@ -85,12 +81,6 @@ body { color: var(--ink); }
 }
 .device-pair > a { position: absolute; transition: rotate .9s var(--ease-calm),scale .9s var(--ease-calm); }
 .device-pair > a:hover { rotate: 0deg; scale: 1.025; }
-.flock { position: absolute; width: 7vw; left: 16%; top: 32%; animation: fly 14s ease-in-out alternate infinite; }
-.flock svg { width: 30%; fill:#244452; position:absolute; animation: glide 2.8s ease-in-out infinite; }
-.flock svg:nth-child(2) { width: 18%; left: 44%; top: 1.5vw; animation-delay: -1.2s; }
-.flock svg:nth-child(3) { width: 23%; left: 74%; top: -.6vw; animation-delay: -.4s; }
-@keyframes glide { 0%,55%,100% { scale:1 .8; } 25% { scale:1 -.15; } 80% { scale:1 1; } }
-@keyframes fly { from { translate:-2vw 0; rotate:-9deg; } to { translate:2vw -2vw; rotate:5deg; } }
 @keyframes rise-in { from { transform: translateY(32px); opacity: 0; filter: blur(6px); } }
 @keyframes drift { to { transform: translateY(2.2%); } }
 
@@ -184,7 +174,6 @@ body { color: var(--ink); }
   .site-bar .glass-button { font-size:14px; margin-left:auto; height:41px; padding:0 14px; gap:5px; }
   .brand-link { width:clamp(96px,29vw,140px); }
   .meadow { padding-top:clamp(119px,15svh,174px); }
-  .landscape { width:170%; max-width:none; left:-35%; height:100%; }
   .meadow::before { background:linear-gradient(transparent 82%,var(--paper)); }
   .meadow h1,.product-library h1,.practice-copy h1,.preview-hero h1 { font-size:clamp(38px,11vw,68px); line-height:1; }
   .meadow h1 { font-size:clamp(36px,11.4vw,68px); }
@@ -193,8 +182,6 @@ body { color: var(--ink); }
   .hero-actions { gap:9px; margin-top:26px; }
   .hero-actions .glass-button { font-size:clamp(13px,3.6vw,18px); padding:0 1em; gap:.38em; height:3.3em; }
   .device-pair { width:97vw; margin-top:clamp(54px,9vh,95px); aspect-ratio:1.1; }
-  .flock { top:12%; width:15vw; left:12%; }
-  .flock svg:nth-child(2) { top:2.4vw; }
   .story-layout { border-radius:26px; }
   .home .story-intro h2,.garden-faq h2,.practice-copy h2,.home .answers h2 { font-size:clamp(38px,10.6vw,60px); margin:14px 0; }
   .story-intro .chapter,.practice-copy > div { font-size:14px; }

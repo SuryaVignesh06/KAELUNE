@@ -101,9 +101,9 @@ function profile(g: Brush, right: boolean, closed: boolean) {
   }
 }
 
-function seated(g: Brush, right: boolean) {
+function legs(g: Brush, right: boolean) {
   const { box, line, fill } = pixelTools(g);
-  const { skin, shade, mid, dark, lit } = commuters[+right];
+  const { shade, mid } = commuters[+right];
   // Sneakers and the folded denim over each ankle.
   for (const far of [true,false]) {
     g.save();
@@ -125,6 +125,11 @@ function seated(g: Brush, right: boolean) {
     g.restore();
   }
 
+}
+
+function torso(g: Brush, right: boolean) {
+  const { box, line, fill } = pixelTools(g);
+  const { skin, shade, mid, dark, lit } = commuters[+right];
   box(shade,65,136,19,36);
   fill(skin,80,143,84,145,85,165,75,158);
   fill(ink,30,241,33,193,43,165,59,149,81,155,94,172,100,198,95,222,102,236,69,244);
@@ -142,7 +147,21 @@ function seated(g: Brush, right: boolean) {
     line(cream,62,149,84,157,90,164);
     for (let i=0;i<4;i++) line(lit,39,191+i*8,89,196+i*8);
   }
-  // Laptop hinge, backlit display and individual keys.
+  // Upper sleeves pivot with the shoulders, meeting the forearm at the elbow.
+  for (const far of [true,false]) {
+    g.save();
+    if (far) g.translate(17,-3);
+    fill(ink,48,179,62,171,74,178,83,207,74,225,62,229,51,223);
+    fill(far ? dark : mid,51,179,62,173,72,179,81,209,72,223,62,226,54,221);
+    fill(dark,51,181,56,185,65,208,76,211,60,211,68,216,57,215,67,223,62,226,54,221);
+    fill(lit,58,175,66,174,74,183,79,202,69,184);
+    line(rim,69,176,75,184,83,208);
+    g.restore();
+  }
+}
+
+function laptop(g: Brush) {
+  const { box, line, fill } = pixelTools(g);
   box(ink,77,231,89,6);
   box('#8eabb5',79,232,84,2);
   box('#d0ece1',82,232,71);
@@ -152,22 +171,21 @@ function seated(g: Brush, right: boolean) {
   line('#9ad7da',177,176,159,231);
   line('#718fa1',183,178,165,234);
 
-  for (const far of [true,false]) {
-    g.save();
-    if (far) g.translate(17,-3);
-    fill(ink,48,179,62,171,74,178,83,207,114,216,113,228,62,229,51,223);
-    fill(far ? dark : mid,51,179,62,173,72,179,81,209,110,217,110,226,62,226,54,221);
-    fill(dark,51,181,56,185,65,208,76,211,60,211,68,216,57,215,67,223,95,225,62,226,54,221);
-    fill(lit,58,175,66,174,74,183,79,202,69,184);
-    line(rim,69,176,75,184,83,208,105,214);
-    line(dark,81,206,73,207,69,209);
-    box(lit,98,214,9,13);
-    box(dark,100,216,1,9);
-    box(dark,104,216,1,9);
-    box(ink,107,215,5,13);
-    box('#a4c7be',108,217,3,4);
-    g.restore();
-  }
+}
+
+function sleeve(g: Brush, right: boolean) {
+  const { box, line, fill } = pixelTools(g);
+  const { mid, dark, lit } = commuters[+right];
+  fill(ink,56,214,66,204,81,206,114,216,113,228,62,229,55,224);
+  fill(mid,58,215,66,206,81,208,110,217,110,226,62,226,57,222);
+  fill(dark,59,218,68,221,95,225,62,226,57,222);
+  line(rim,76,206,105,214);
+  line(dark,81,206,73,207,69,209);
+  box(lit,98,214,9,13);
+  box(dark,100,216,1,9);
+  box(dark,104,216,1,9);
+  box(ink,107,215,5,13);
+  box('#a4c7be',108,217,3,4);
 }
 
 function sprite(w: number, h: number, paint: (g: Brush) => void) {
@@ -178,8 +196,26 @@ function sprite(w: number, h: number, paint: (g: Brush) => void) {
   return img;
 }
 
+// Smoothly enter, hold and leave a pose over a range of animation frames.
+function pose(t: number, start: number, end: number, ramp: number) {
+  const u = Math.max(0, Math.min(1,(t-start)/ramp,(end-t)/ramp));
+  return u*u*(3-2*u);
+}
+
 function makePassenger(right: boolean, alternate = false) {
-  const body = sprite(188, 360, g => seated(g, right));
+  const jeans = sprite(192, 360, g => legs(g, right));
+  const body = sprite(124, 248, g => torso(g, right));
+  const arm = sprite(116, 232, g => sleeve(g, right));
+  const computer = sprite(188, 240, laptop);
+  const pointing = sprite(40,22,g=>{
+    const { fill, line } = pixelTools(g);
+    const { skin, shade } = commuters[+right];
+    fill(ink,0,5,13,3,37,5,39,9,23,10,20,18,9,19,0,16);
+    fill(skin,0,7,14,5,36,6,37,8,21,9,19,16,9,17,0,15);
+    line(rim,4,6,14,5,35,6);
+    line(shade,11,11,20,12);
+    line(shade,12,14,19,15);
+  });
   const faces = [false, true].map(blink => sprite(124, 164, g => profile(g, right, blink)));
   const hands = [0, 1, 3].map(lift => sprite(32, 20, g => {
     const { fill, line } = pixelTools(g);
@@ -196,7 +232,7 @@ function makePassenger(right: boolean, alternate = false) {
     const colors = [outfit.mid, outfit.dark, outfit.lit, outfit.hair, outfit.glint];
     const next = right ? ['#7e80b6','#494779','#b8b8e7','#222038','#413e65']
       : ['#e09b39','#864436','#ffdf82','#493038','#9d5a43'];
-    for (const sheet of [body, ...faces]) {
+    for (const sheet of [jeans, body, arm, ...faces]) {
       const ctx = sheet.getContext('2d')!;
       const pixels = ctx.getImageData(0,0,sheet.width,sheet.height);
       const rgb = colors.map(c=>parseInt(c.slice(1),16));
@@ -225,19 +261,41 @@ function makePassenger(right: boolean, alternate = false) {
       }
     }
   }
-  return (g: Brush, frame: number) => {
-    const phase = right ? Math.floor(frame*.86)+22 : frame;
-    const typing = phase%83 < 62;
-    const tilt = Math.round(Math.sin(phase*.14)) - (typing ? 0 : 3);
-    g.save();
+  return (g: Brush, tick: number) => {
+    const t = tick % 126;
+    const phase = tick + (right ? 23 : 0) + (alternate ? 8 : 0);
+    const gesture = right ? 0 : pose(t,39,66,8);
+    const listening = right ? pose(t,46,70,7) : pose(t,54,100,9);
+    const review = right ? pose(t,65,82,6) : 0;
+    const approval = pose(t,right ? 77 : 84,right ? 101 : 105,6);
+    const gaze = Math.max(gesture,listening,approval);
+    const nod = approval * Math.sin((t-(right ? 77 : 84))*.59);
+    const typing = gaze < .2 && review < .45 && phase%34 < 27;
+    const lean = .045 + .05*review - .11*gaze + .012*Math.sin(phase*.12);
 
+    g.drawImage(jeans,0,0);
+    g.save();
+    g.translate(65,231);
+    g.rotate(lean);
+    g.translate(-65,-231);
     g.drawImage(body,0,0);
-    g.drawImage(faces[phase%57 < 2 ? 1 : 0], typing ? 1 : -1, tilt);
-    for (const far of [true,false]) {
-      const lift = typing ? [0,1,2,1,0,0,1][(phase + (far ? 3 : 0)) % 7] : 1;
-      g.drawImage(hands[lift], far ? 129 : 112, far ? 209 : 212);
-    }
+    g.translate(74,146);
+    g.rotate(.09 - gaze*.24 + nod*.15);
+    g.drawImage(faces[phase%61 < 2 ? 1 : 0],-74,-146);
     g.restore();
+    g.drawImage(computer,0,0);
+    for (const far of [true,false]) {
+      g.save();
+      // Keep the wrists over the keys until the speaker raises their hand.
+      const raise = far ? 0 : gesture;
+      g.translate(far ? 84 : 67, far ? 213 : 216);
+      g.rotate(-raise*.78 + (typing ? .035*Math.sin(phase*1.8+(far ? 3 : 0)) : -.045));
+      g.translate(-67,-216);
+      g.drawImage(arm,0,0);
+      const lift = typing ? [0,1,2,1,0,0,1][(phase + (far ? 3 : 0)) % 7] : 1;
+      g.drawImage(raise > .35 ? pointing : hands[lift],112,212);
+      g.restore();
+    }
   };
 }
 
@@ -338,7 +396,7 @@ export function makePixelSprites() {
         const direction = seat ? -1 : 1;
         g.translate(x-direction*107,135);
         g.scale(direction*.58,.58);
-        passengers[i*2+seat](g,tick+seat*12);
+        passengers[i*2+seat](g,tick);
         g.restore();
       }
     }
@@ -348,14 +406,4 @@ export function makePixelSprites() {
     cat(g,frame);
     g.restore();
   };
-}
-
-export function birds(g: Brush, t: number) {
-  const { line } = pixelTools(g);
-  for (let i = 0; i < 5; i++) {
-    const x = (Math.floor(t*22) + i*25 + 198) % 830 - 40;
-    const y = Math.round(71 + 10*Math.sin(i*4.5+t*.82) + i*3);
-    const wing = Math.round(Math.sin(t*5 + i*.83)*3);
-    line('#43536a', x-6,y+wing,x-3,y-1,x,y+1,x+3,y-1,x+6,y+wing);
-  }
 }

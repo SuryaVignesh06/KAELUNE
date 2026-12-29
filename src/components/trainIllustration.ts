@@ -1,7 +1,7 @@
-import { birds, makePixelSprites } from './trainSprites';
+import { makePixelSprites } from './trainSprites';
 
 // The carriage is composed on a 720 × 405 pixel grid. Only whole-pixel
-// translations are allowed when compositing, including the distant hills.
+// translations are allowed when compositing, including the passing grass.
 export const SCALE = 1.5;
 export const W = 480, H = 270;
 type Brush = CanvasRenderingContext2D;
@@ -70,69 +70,11 @@ function layer(height: number, draw: (g: Brush) => void) {
   return surface;
 }
 
-function landscape() {
+function passingTrees() {
   // Seed the small marks so the view stays consistent on every page.
   let seed = 278;
   const rand = () => ((seed = seed * 16807 % 2147483647) / 2147483647);
-  const clouds = layer(96, g => {
-    const { rect, oval, wash } = tools(g);
-    rect(0, 0, W, 96, wash(0, 96, '#548bd4', '#80c6ee', '#f9dfb6', '#ffda94'));
-    for (const [x, y, size] of [[28, 73, 22], [118, 67, 36], [209, 75, 12], [312, 62, 25], [430, 77, 39]]) {
-      for (let i = -22; i <= 22; i++) {
-        const dx = size * i / 14;
-        const r = size * (.12 + .38 * rand()) * (1 - Math.abs(i) / 29);
-        const cy = y - size * Math.exp(-((dx / size) ** 2)) * .76 + rand() * 5;
-        for (const sx of [x + dx, x + dx - W, x + dx + W]) {
-          if (sx + r < 0 || sx - r > W) continue;
-          oval(sx, cy - 1, r, r, '#fffeee');
-          oval(sx - .8, cy + 1, r, r, wash(cy - r, cy + r, '#fffce5', '#ffedcc', '#e8b9b1'));
-          oval(sx, y, r * 1.9, 3, '#f8ffff75');
-        }
-      }
-    }
-    for (let i = 0; i < 75; i++) rect(rand()*W, rand()*79, rand()*18, .35, '#ffffff65');
-  });
-
-  const hills = [0, 1, 2].map(j => layer(86, g => {
-    const { rect, wash } = tools(g);
-    const colors = [
-      ['#7889bb', '#ebccd2'], ['#496e92', '#96c1aa'], ['#3d7161', '#9bb850']
-    ][j];
-    const paint = wash(0, 47, ...colors);
-    for (let i = 0; i < W * SCALE; i++) {
-      const a = Math.PI * 2 * i / (W * SCALE) + 1.7 * j;
-      const ridge = 15 + 7*Math.sin(3*a) + 4*Math.sin(7*a) + Math.cos(22*a) + rand() * (j + 1);
-      const x = i / SCALE;
-      rect(x, ridge, 1/SCALE, 86 - ridge, paint);
-      rect(x, ridge, 1/SCALE, 1 + rand() * 2, ['#c9e1e858','#9ec4ab80','#c8dd7580'][j]);
-      for (let k = 0; k < 4; k++) {
-        const y = ridge + k*5 + rand()*6;
-        rect(x, y, rand()*2, rand()*1.3, k%2 ? '#12473d28' : '#fdffc529');
-      }
-    }
-  }));
-
-  const valley = layer(82, g => {
-    const { rect, wash, path } = tools(g);
-    for (let i = 0; i < 100; i++) {
-      const x = rand() * (W-10) + 1, y = rand()*11+2, w = rand()*6+3;
-      rect(x, y, w, 7, '#f4e6bd');
-      rect(x, y, w/3, 7, '#87a594');
-      rect(x-.5, y-1, w+1, 1.5, i%3 ? '#507888' : '#b46443');
-      rect(x+w*.68, y+1, 1, 2, '#5c847f');
-    }
-    rect(0, 14, W, 68, wash(14, 72, '#a0bf50', '#eedf69', '#71983b'));
-    for (let row = 0; row < 6; row++) {
-      const y = 14 + row * 7;
-      rect(0, y, W, 1, '#789b38');
-      for (let x = -20; x < W; x += 64) {
-        const offset = x + row * 3;
-        path(`M${offset} ${y+1}h58l-12 5h-58Z`, row%2 ? '#c2d651' : '#f1ec86');
-      }
-    }
-  });
-
-  const hedge = layer(105, g => {
+  return layer(105, g => {
     const { rect, oval, wash, path } = tools(g);
     for (const [x, h] of [[45,48], [79,24], [177,30], [312,42], [418,23]]) {
       rect(x-2, 76-h, 4, h, '#354432');
@@ -155,12 +97,6 @@ function landscape() {
       if (i%21 === 0) rect(x, y, 1.35, 1, i%2 ? '#fff4b1' : '#ffb085');
     }
   });
-  return [
-    { image:clouds, y:22, speed:1.2 },
-    ...hills.map((image, j) => ({ image, y:76+j*17, speed:[3,6,11][j] })),
-    { image:valley, y:131, speed:19 },
-    { image:hedge, y:104, speed:68 },
-  ];
 }
 
 function carriage(g: Brush) {
@@ -229,18 +165,17 @@ function carriage(g: Brush) {
 }
 
 export function makeTrainScene(g: Brush) {
-  const layers = landscape();
+  const hedge = passingTrees();
   const cabin = layer(H, carriage);
   const sprites = makePixelSprites();
   g.imageSmoothingEnabled = false;
   return (t: number) => {
-    for (const { image, y, speed } of layers) {
-      const offset = Math.round(t * speed * SCALE) % image.width;
-      const top = Math.round(y * SCALE);
-      g.drawImage(image, -offset, top);
-      if (offset) g.drawImage(image, image.width - offset, top);
-    }
-    birds(g, t);
+    // The transparent windows reveal the shared meadow beneath the canvas.
+    g.clearRect(0, 0, g.canvas.width, g.canvas.height);
+    const offset = Math.floor(t * 68 * SCALE) % hedge.width;
+    const top = Math.round(130 * SCALE);
+    g.drawImage(hedge, -offset, top);
+    if (offset) g.drawImage(hedge, hedge.width - offset, top);
     g.drawImage(cabin, 0, 0);
     sprites(g, t);
   };
